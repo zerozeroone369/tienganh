@@ -1,5 +1,5 @@
 """
-LLC.app.vn — Local static server + Microsoft Azure Neural TTS (/api/tts)
+LLC — Local static server + Microsoft Azure Neural TTS (/api/tts)
                 + Audio-driven Video ASR (yt-dlp + faster-whisper / Google STT: EN/ZH/KO/JA)
                 + Real-time 5-language translation (/api/translate5: VI/EN/ZH/KO/JA)
 """
@@ -1401,7 +1401,7 @@ class ReuseTCPServer(socketserver.ThreadingTCPServer):
 
 
 if __name__ == "__main__":
-    print(f"LLC.app.vn server running at http://localhost:{PORT}/index.html")
+    print(f"LLC server running at http://localhost:{PORT}/index.html")
     print(f"Neural TTS: {'ENABLED' if HAS_EDGE_TTS else 'DISABLED'} | ffmpeg: {'OK' if HAS_FFMPEG else 'NO'}")
     if HAS_WHISPER:
         print(f"Video Audio ASR: WHISPER ({'GPU' if _has_cuda() else 'CPU'}) - model mac dinh: {WHISPER_MODELS.get(default_quality(), default_quality())}")
