@@ -1,0 +1,5 @@
+.env
+.asr_cache/
+.tts_cache/
+__pycache__/
+*.pyc

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "imp_acquire",
+    "word": "Acquire",
+    "ipa": "/əˈkwaɪər/",
+    "pos": "v",
+    "level": "B1-B2",
+    "topic": "Học thuật",
+    "meaning": "Thu được, tiếp thu",
+    "collocation": "acquire a skill",
+    "exampleEn": "She worked hard to acquire fluency in English.",
+    "exampleVi": "Cô ấy chăm chỉ để tiếp thu sự lưu loát tiếng Anh.",
+    "syn": "gain",
+    "ant": "lose"
+  },
+  {
+    "id": "imp_benevolent",
+    "word": "Benevolent",
+    "ipa": "/bəˈnev.əl.ənt/",
+    "pos": "adj",
+    "level": "C1-C2",
+    "topic": "Tính cách",
+    "meaning": "Nhân từ, hào phóng",
+    "collocation": "benevolent leader",
+    "exampleEn": "The benevolent donor funded three new libraries.",
+    "exampleVi": "Nhà hảo tâm nhân từ đã tài trợ ba thư viện mới.",
+    "syn": "kind",
+    "ant": "cruel"
+  },
+  {
+    "id": "imp_commute",
+    "word": "Commute",
+    "ipa": "/kəˈmjuːt/",
+    "pos": "v",
+    "level": "B1-B2",
+    "topic": "Đời sống",
+    "meaning": "Đi lại (đi làm/đi học)",
+    "collocation": "daily commute",
+    "exampleEn": "He commutes to the city center by train.",
+    "exampleVi": "Anh ấy đi làm vào trung tâm thành phố bằng tàu hỏa.",
+    "syn": "travel",
+    "ant": "stay"
+  },
+  {
+    "id": "imp_diligent",
+    "word": "Diligent",
+    "ipa": "/ˈdɪl.ɪ.dʒənt/",
+    "pos": "adj",
+    "level": "B1-B2",
+    "topic": "Học tập",
+    "meaning": "Chăm chỉ, siêng năng",
+    "collocation": "diligent student",
+    "exampleEn": "Diligent review every day leads to strong memory.",
+    "exampleVi": "Ôn bài siêng năng mỗi ngày giúp trí nhớ vững chắc.",
+    "syn": "hardworking",
+    "ant": "lazy"
+  },
+  {
+    "id": "imp_emphasize",
+    "word": "Emphasize",
+    "ipa": "/ˈem.fə.saɪz/",
+    "pos": "v",
+    "level": "B1-B2",
+    "topic": "Giao tiếp",
+    "meaning": "Nhấn mạnh",
+    "collocation": "emphasize the importance",
+    "exampleEn": "Teachers emphasize the value of daily reading.",
+    "exampleVi": "Giáo viên nhấn mạnh giá trị của việc đọc mỗi ngày.",
+    "syn": "highlight",
+    "ant": "downplay"
+  }
+]

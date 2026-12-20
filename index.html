@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LexiGram 6000 — Từ vựng CEFR & Ngữ pháp Tiếng Anh Offline</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="lucide.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .card-inner { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+        .card-flipped .card-inner { transform: rotateY(180deg); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.25s ease-out; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        #mv-yt-side-slot .mv-side-results { max-height: calc(100vh - 180px); overflow-y: auto; padding-right: 4px; }
+        #mv-yt-side-slot .mv-side-results .grid { grid-template-columns: 1fr !important; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Brand -->
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('dashboard')">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                    <i data-lucide="book-open-check" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <div class="text-base font-extrabold tracking-tight text-white leading-none">
+                        LexiGram <span class="text-emerald-400">6000</span>
+                    </div>
+                    <div class="text-[10px] text-slate-400 font-medium mt-0.5">IndexedDB • SRS SM-2 • Full Grammar</div>
+                </div>
+            </div>
+
+            <!-- Main Nav Tabs (Desktop) -->
+            <nav class="hidden md:flex items-center gap-1 bg-slate-900/80 border border-slate-800 p-1 rounded-xl">
+                <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Tổng quan
+                </button>
+                <button data-tab="vocab" onclick="switchTab('vocab')" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="layers" class="w-3.5 h-3.5"></i> Flashcard SRS
+                </button>
+                <button data-tab="cloze" onclick="switchTab('cloze')" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="text-cursor-input" class="w-3.5 h-3.5"></i> Luyện Cloze
+                </button>
+                <button data-tab="grammar" onclick="switchTab('grammar')" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Ngữ pháp
+                </button>
+                <button data-tab="library" onclick="switchTab('library')" class="nav-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="search" class="w-3.5 h-3.5"></i> Kho từ
+                </button>
+                <button data-tab="movies" onclick="switchTab('movies')" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="play-square" class="w-3.5 h-3.5"></i> Video
+                </button>
+                <button data-tab="ipa" onclick="switchTab('ipa')" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="audio-lines" class="w-3.5 h-3.5"></i> IPA 44
+                </button>
+                <button data-tab="speaking" onclick="switchTab('speaking')" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="mic" class="w-3.5 h-3.5"></i> Nói & Hát
+                </button>
+                <button data-tab="zh" onclick="switchTab('zh')" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="languages" class="w-3.5 h-3.5"></i> Tiếng Trung
+                </button>
+                <button data-tab="yue" onclick="switchTab('yue')" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Quảng Đông
+                </button>
+                <button data-tab="vi" onclick="switchTab('vi')" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="book-open-text" class="w-3.5 h-3.5"></i> Tiếng Việt
+                </button>
+            </nav>
+
+            <!-- Quick Stats Bar -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <div class="hidden sm:flex items-center bg-slate-900 border border-slate-700 rounded-lg p-0.5" title="Chọn giọng đọc Tiếng Anh (UK / US)">
+                    <button data-accent-btn="en-GB" onclick="setEnAccent('en-GB')" class="px-1.5 py-1 rounded text-[10px] font-bold border border-transparent text-slate-400 hover:text-white transition-colors">UK</button>
+                    <button data-accent-btn="en-US" onclick="setEnAccent('en-US')" class="px-1.5 py-1 rounded text-[10px] font-bold border border-emerald-500/50 bg-emerald-500/25 text-emerald-200 transition-colors">US</button>
+                </div>
+                <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold" title="Chuỗi ngày học liên tiếp">
+                    <i data-lucide="flame" class="w-3.5 h-3.5 fill-amber-400"></i>
+                    <span id="header-streak">1</span>
+                </div>
+                <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-semibold" title="Điểm kinh nghiệm (XP)">
+                    <i data-lucide="zap" class="w-3.5 h-3.5 fill-indigo-400"></i>
+                    <span id="header-xp">0</span> XP
+                </div>
+                <button onclick="openDataManagerModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold transition-colors" title="Quản lý & Import 6000 từ (JSON/CSV)">
+                    <i data-lucide="database" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span class="hidden sm:inline">Dữ liệu</span>
+                </button>
+                <button onclick="openAddWordModal()" class="p-2 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 transition-colors" title="Thêm từ vựng mới">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Tabs -->
+        <div class="md:hidden flex items-center justify-around border-t border-slate-800/80 bg-slate-950/95 px-2 py-1.5 overflow-x-auto">
+            <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Tổng quan
+            </button>
+            <button data-tab="vocab" onclick="switchTab('vocab')" class="nav-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="layers" class="w-3.5 h-3.5"></i> SRS
+            </button>
+            <button data-tab="cloze" onclick="switchTab('cloze')" class="nav-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="text-cursor-input" class="w-3.5 h-3.5"></i> Cloze
+            </button>
+            <button data-tab="grammar" onclick="switchTab('grammar')" class="nav-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> Ngữ pháp
+            </button>
+            <button data-tab="library" onclick="switchTab('library')" class="nav-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="search" class="w-3.5 h-3.5"></i> Kho từ
+            </button>
+            <button data-tab="movies" onclick="switchTab('movies')" class="nav-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="play-square" class="w-3.5 h-3.5"></i> Video
+            </button>
+            <button data-tab="ipa" onclick="switchTab('ipa')" class="nav-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="audio-lines" class="w-3.5 h-3.5"></i> IPA
+            </button>
+            <button data-tab="speaking" onclick="switchTab('speaking')" class="nav-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="mic" class="w-3.5 h-3.5"></i> Nói
+            </button>
+            <button data-tab="zh" onclick="switchTab('zh')" class="nav-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="languages" class="w-3.5 h-3.5"></i> Trung
+            </button>
+            <button data-tab="yue" onclick="switchTab('yue')" class="nav-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> QĐ
+            </button>
+            <button data-tab="vi" onclick="switchTab('vi')" class="nav-tab px-2.5 py-1.5 rounded-lg text-[11px] font-semibold flex items-center gap-1 whitespace-nowrap">
+                <i data-lucide="book-open-text" class="w-3.5 h-3.5"></i> Việt
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ==================== TAB 1: DASHBOARD ==================== -->
+        <section id="tab-dashboard" class="tab-panel space-y-6 animate-fade-in">
+            <!-- Hero Stats -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span>Tổng từ trong IndexedDB</span>
+                        <i data-lucide="database" class="w-4 h-4 text-emerald-400"></i>
+                    </div>
+                    <p id="stat-total-vocab" class="text-2xl sm:text-3xl font-extrabold text-white mt-2">0</p>
+                    <p class="text-[11px] text-slate-500 mt-1">Lưu trữ offline không giới hạn</p>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span>Đã thuộc (Mastered)</span>
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                    </div>
+                    <p id="stat-mastered-vocab" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-2">0</p>
+                    <div class="w-full bg-slate-800 h-1.5 rounded-full mt-2 overflow-hidden">
+                        <div id="stat-mastered-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span>Cần ôn hôm nay (SRS)</span>
+                        <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i>
+                    </div>
+                    <p id="stat-due-vocab" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-2">0</p>
+                    <button onclick="startDueReview()" class="text-[11px] text-amber-300 hover:underline mt-1 font-medium">Ôn ngay →</button>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span>Chuyên đề ngữ pháp</span>
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-indigo-400"></i>
+                    </div>
+                    <p id="stat-grammar-progress" class="text-2xl sm:text-3xl font-extrabold text-indigo-400 mt-2">0 / 0</p>
+                    <p class="text-[11px] text-slate-500 mt-1">Đủ 12 thì & chuyên đề trọng tâm</p>
+                </div>
+            </div>
+
+            <!-- Daily Study Plan -->
+            <div class="bg-gradient-to-br from-slate-900 to-indigo-950/30 border border-indigo-500/30 rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                                <i data-lucide="calendar-check-2" class="w-5 h-5 text-indigo-400"></i>
+                                Kế hoạch học hôm nay
+                            </h2>
+                            <span id="plan-pace-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Đúng hạn</span>
+                        </div>
+                        <p id="plan-eta-text" class="text-xs text-slate-400 mt-1">Mục tiêu 20 từ mới/ngày • Dự kiến hoàn thành sau ~300 ngày</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="openPlanSettings()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 flex items-center gap-1.5">
+                            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Chỉnh mục tiêu
+                        </button>
+                        <button onclick="start15MinSession()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 shadow-lg shadow-indigo-500/20">
+                            <i data-lucide="play" class="w-4 h-4"></i> Phiên học 15 phút
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-slate-300 font-semibold">Từ mới hôm nay</span>
+                            <span id="plan-new-text" class="font-bold text-emerald-400">0 / 20</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div id="plan-new-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-slate-300 font-semibold">Ôn tập hôm nay (giới hạn chống ngợp)</span>
+                            <span id="plan-review-text" class="font-bold text-amber-400">0 / 100</span>
+                        </div>
+                        <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                            <div id="plan-review-bar" class="bg-amber-500 h-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CEFR Roadmap -->
+            <div class="bg-slate-900/70 border border-slate-800 rounded-3xl p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="map" class="w-5 h-5 text-emerald-400"></i>
+                            Lộ trình 6.000 Từ vựng Chuẩn CEFR
+                        </h2>
+                        <p class="text-sm text-slate-400 mt-0.5">Chọn cấp độ để luyện Flashcard SRS hoặc sinh bài tập Cloze tự động</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="openDataManagerModal()" class="px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-sm font-semibold text-emerald-300 flex items-center justify-center gap-2 transition-colors">
+                            <i data-lucide="upload" class="w-4 h-4"></i> Import 6000 từ
+                        </button>
+                        <button onclick="openAddWordModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-medium text-white flex items-center justify-center gap-2 transition-colors">
+                            <i data-lucide="plus-circle" class="w-4 h-4 text-emerald-400"></i> Thêm từ lẻ
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="dashboard-cefr-cards">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Grammar Map Overview -->
+            <div class="bg-slate-900/70 border border-slate-800 rounded-3xl p-5 sm:p-6">
+                <div class="flex items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="book-marked" class="w-5 h-5 text-indigo-400"></i>
+                            Bản đồ Ngữ pháp Tiếng Anh Toàn diện
+                        </h2>
+                        <p class="text-sm text-slate-400 mt-0.5">Công thức, dấu hiệu nhận biết, lỗi thường gặp và bài tập ngữ cảnh</p>
+                    </div>
+                    <button onclick="switchTab('grammar')" class="px-3.5 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-xs font-semibold text-indigo-300 transition-colors">
+                        Mở tất cả →
+                    </button>
+                </div>
+                <div id="dashboard-grammar-groups" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: FLASHCARD SRS ==================== -->
+        <section id="tab-vocab" class="tab-panel hidden space-y-5 animate-fade-in">
+            <!-- Filters Toolbar -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="vocab-level-filter" onchange="applyVocabFilters()" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-medium text-slate-200 focus:outline-none focus:border-emerald-500">
+                        <option value="ALL">Tất cả cấp độ</option>
+                        <option value="A1-A2">A1–A2 (Cơ bản)</option>
+                        <option value="B1-B2">B1–B2 (Trung cấp)</option>
+                        <option value="C1-C2">C1–C2 (Nâng cao)</option>
+                        <option value="EXT">Mở rộng (20k)</option>
+                    </select>
+                    <select id="vocab-status-filter" onchange="applyVocabFilters()" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-medium text-slate-200 focus:outline-none focus:border-emerald-500">
+                        <option value="ALL">Tất cả trạng thái</option>
+                        <option value="DUE">Cần ôn hôm nay (Due)</option>
+                        <option value="NEW">Từ mới</option>
+                        <option value="LEARNING">Đang học</option>
+                        <option value="MASTERED">Đã thuộc</option>
+                    </select>
+                    <button onclick="shuffleDeck()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 flex items-center gap-1.5">
+                        <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Xáo trộn
+                    </button>
+                </div>
+                <div class="flex items-center gap-3 text-xs text-slate-400">
+                    <span id="deck-counter" class="font-semibold text-slate-200">0 / 0</span>
+                    <div class="flex items-center gap-1">
+                        <button onclick="prevCard()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200" title="Từ trước (←)">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="nextCard()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200" title="Từ tiếp (→)">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Flashcard Stage -->
+            <div class="max-w-2xl mx-auto">
+                <div id="flashcard-empty" class="hidden bg-slate-900 border border-slate-800 rounded-3xl p-10 text-center space-y-3">
+                    <i data-lucide="inbox" class="w-10 h-10 text-slate-500 mx-auto"></i>
+                    <h3 class="text-base font-bold text-white">Không có từ nào khớp bộ lọc</h3>
+                    <p class="text-xs text-slate-400">Hãy đổi bộ lọc trạng thái/cấp độ hoặc nạp thêm từ vựng từ file JSON/CSV.</p>
+                    <button onclick="resetVocabFilters()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Hiện tất cả từ</button>
+                </div>
+
+                <div id="flashcard-stage">
+                    <div id="flashcard-wrap" class="perspective-1000 cursor-pointer select-none" onclick="flipCard()">
+                        <div id="flashcard-inner" class="card-inner relative w-full min-h-[320px] sm:min-h-[360px] transform-style-3d">
+                            <!-- Front -->
+                            <div class="backface-hidden absolute inset-0 bg-gradient-to-br from-slate-900 to-slate-900/90 border border-slate-700/80 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span id="fc-level" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">A1-A2</span>
+                                        <span id="fc-pos" class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-medium">n</span>
+                                        <span id="fc-status-badge" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-400 text-[11px]">Mới</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                                        <button onclick="speakCurrentWord(0.95, 'en-GB')" class="px-2 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 text-[10px] font-bold transition-colors" title="Nghe giọng Anh–Anh (UK)">
+                                            UK
+                                        </button>
+                                        <button onclick="speakCurrentWord(0.95, 'en-US')" class="px-2 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-[10px] font-bold transition-colors" title="Nghe giọng Anh–Mỹ (US)">
+                                            US
+                                        </button>
+                                        <button onclick="speakCurrentWord(0.65)" class="px-2 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-[10px] font-bold transition-colors" title="Nghe chậm 0.65x">
+                                            0.65x
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="text-center my-6">
+                                    <h3 id="fc-word" class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight break-words">—</h3>
+                                    <p id="fc-ipa" class="text-base sm:text-lg text-emerald-400 font-medium mt-3">/—/</p>
+                                    <p id="fc-topic" class="text-xs text-slate-500 mt-2">Chủ đề: —</p>
+                                </div>
+
+                                <div class="flex items-center justify-between text-[11px] text-slate-500 border-t border-slate-800/80 pt-3">
+                                    <span>Nhấn vào thẻ hoặc phím Space để lật</span>
+                                    <span id="fc-srs-meta">SRS: chưa ôn</span>
+                                </div>
+                            </div>
+
+                            <!-- Back -->
+                            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 border border-emerald-500/30 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-2xl overflow-y-auto">
+                                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                                    <div>
+                                        <span id="fc-word-back" class="text-xl font-bold text-white">—</span>
+                                        <span id="fc-ipa-back" class="text-xs text-emerald-400 ml-2">/—/</span>
+                                    </div>
+                                    <button onclick="event.stopPropagation(); speakCurrentExample()" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-medium flex items-center gap-1.5">
+                                        <i data-lucide="play" class="w-3.5 h-3.5"></i> Nghe ví dụ
+                                    </button>
+                                </div>
+
+                                <div class="space-y-4 my-3">
+                                    <div>
+                                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Nghĩa (Song ngữ Việt – Anh)</p>
+                                        <p id="fc-meaning" class="text-xl sm:text-2xl font-bold text-emerald-300 mt-1">—</p>
+                                        <p id="fc-def-en" class="hidden text-xs sm:text-sm text-slate-300 italic mt-1"></p>
+                                    </div>
+                                    <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-3.5 space-y-1">
+                                        <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Câu ví dụ</p>
+                                        <p id="fc-example-en" class="text-sm text-slate-100 leading-relaxed">—</p>
+                                        <p id="fc-example-vi" class="text-xs text-slate-400 italic">—</p>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                                        <div class="bg-slate-950/50 border border-slate-800/80 rounded-xl p-2.5">
+                                            <span class="text-slate-500 block text-[10px]">Collocation</span>
+                                            <span id="fc-collocation" class="text-slate-200 font-medium">—</span>
+                                        </div>
+                                        <div class="bg-slate-950/50 border border-slate-800/80 rounded-xl p-2.5">
+                                            <span class="text-slate-500 block text-[10px]">Đồng nghĩa</span>
+                                            <span id="fc-syn" class="text-indigo-300 font-medium">—</span>
+                                        </div>
+                                        <div class="bg-slate-950/50 border border-slate-800/80 rounded-xl p-2.5">
+                                            <span class="text-slate-500 block text-[10px]">Trái nghĩa</span>
+                                            <span id="fc-ant" class="text-rose-300 font-medium">—</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] text-slate-400" onclick="event.stopPropagation()">
+                                    <span>So sánh chuẩn:</span>
+                                    <button onclick="const c=filteredVocab[currentCardIndex]; if(c) openCompareWord(c.word,'cambridge')" class="text-emerald-300 hover:underline font-medium">Cambridge</button>
+                                    <span>•</span>
+                                    <button onclick="const c=filteredVocab[currentCardIndex]; if(c) openCompareWord(c.word,'oxford')" class="text-sky-300 hover:underline font-medium">Oxford</button>
+                                    <span>•</span>
+                                    <button onclick="const c=filteredVocab[currentCardIndex]; if(c) openCompareWord(c.word,'forvo')" class="text-amber-300 hover:underline font-medium">Forvo</button>
+                                    <span>•</span>
+                                    <button onclick="const c=filteredVocab[currentCardIndex]; if(c && c.meaning && window.lexiAudio) lexiAudio.speakVi(c.meaning.split(';')[0])" class="text-slate-300 hover:text-white underline">Nghe nghĩa Việt</button>
+                                </div>
+                                <div class="text-center text-[11px] text-slate-500">
+                                    Chọn mức độ nhớ bên dưới (phím tắt: 1 = Quên, 2 = Khó, 3 = Tốt, 4 = Dễ)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SRS Action Buttons (SM-2: 4 Ratings) -->
+                    <div class="grid grid-cols-4 gap-2 sm:gap-3 mt-5">
+                        <button onclick="rateCard('forget')" class="py-3 px-2 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-semibold text-xs sm:text-sm flex flex-col items-center gap-1 transition-all active:scale-95">
+                            <span class="flex items-center gap-1"><i data-lucide="x-circle" class="w-4 h-4"></i> Quên</span>
+                            <span id="srs-preview-forget" class="text-[10px] font-normal text-rose-300/80">10 phút</span>
+                        </button>
+                        <button onclick="rateCard('hard')" class="py-3 px-2 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-400 font-semibold text-xs sm:text-sm flex flex-col items-center gap-1 transition-all active:scale-95">
+                            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-4 h-4"></i> Khó</span>
+                            <span id="srs-preview-hard" class="text-[10px] font-normal text-amber-300/80">1 ngày</span>
+                        </button>
+                        <button onclick="rateCard('good')" class="py-3 px-2 rounded-2xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 text-indigo-300 font-semibold text-xs sm:text-sm flex flex-col items-center gap-1 transition-all active:scale-95">
+                            <span class="flex items-center gap-1"><i data-lucide="thumbs-up" class="w-4 h-4"></i> Tốt</span>
+                            <span id="srs-preview-good" class="text-[10px] font-normal text-indigo-300/80">3 ngày</span>
+                        </button>
+                        <button onclick="rateCard('mastered')" class="py-3 px-2 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 font-semibold text-xs sm:text-sm flex flex-col items-center gap-1 transition-all active:scale-95">
+                            <span class="flex items-center gap-1"><i data-lucide="check-circle" class="w-4 h-4"></i> Dễ</span>
+                            <span id="srs-preview-mastered" class="text-[10px] font-normal text-emerald-300/80">7 ngày</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: AUTO CLOZE TEST ==================== -->
+        <section id="tab-cloze" class="tab-panel hidden space-y-5 animate-fade-in">
+            <div class="max-w-3xl mx-auto space-y-5">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
+                            Trình tạo bài tập Cloze tự động
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Sinh câu hỏi điền từ vào chỗ trống từ câu ví dụ của bất kỳ từ nào trong IndexedDB</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select id="cloze-level-filter" onchange="generateClozeQuestion()" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                            <option value="ALL">Mọi cấp độ</option>
+                            <option value="A1-A2">A1–A2</option>
+                            <option value="B1-B2">B1–B2</option>
+                            <option value="C1-C2">C1–C2</option>
+                            <option value="EXT">Mở rộng (20k)</option>
+                        </select>
+                        <select id="cloze-mode" onchange="generateClozeQuestion()" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-emerald-500">
+                            <option value="mcq">Trắc nghiệm (4 đáp án)</option>
+                            <option value="typing">Tự điền từ (Typing)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Score Bar -->
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3">
+                        <p class="text-[11px] text-slate-400">Điểm phiên</p>
+                        <p id="cloze-score" class="text-xl font-bold text-emerald-400">0</p>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3">
+                        <p class="text-[11px] text-slate-400">Chuỗi đúng</p>
+                        <p id="cloze-streak" class="text-xl font-bold text-amber-400">0</p>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3">
+                        <p class="text-[11px] text-slate-400">Đã làm</p>
+                        <p id="cloze-total" class="text-xl font-bold text-indigo-400">0</p>
+                    </div>
+                </div>
+
+                <!-- Question Card -->
+                <div class="bg-slate-900 border border-slate-700/80 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span id="cloze-level-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">B1-B2</span>
+                            <span id="cloze-pos-badge" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-medium">v</span>
+                        </div>
+                        <button onclick="speakClozeSentence()" class="px-3 py-1.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-semibold flex items-center gap-1.5">
+                            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Nghe câu
+                        </button>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Điền từ thích hợp vào chỗ trống:</p>
+                        <p id="cloze-sentence" class="text-xl sm:text-2xl font-bold text-white leading-relaxed">—</p>
+                        <p id="cloze-hint" class="text-sm text-emerald-300/90 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-3.5 py-2 inline-block">Gợi ý nghĩa: —</p>
+                    </div>
+
+                    <!-- MCQ Options -->
+                    <div id="cloze-mcq-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+                    <!-- Typing Mode -->
+                    <form id="cloze-typing-form" class="hidden flex flex-col sm:flex-row gap-2.5" onsubmit="checkClozeTyping(event)">
+                        <input id="cloze-typing-input" type="text" autocomplete="off" placeholder="Gõ từ tiếng Anh còn thiếu..." class="flex-1 bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-4 py-3 text-sm text-white focus:outline-none">
+                        <button type="submit" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition-colors">Kiểm tra</button>
+                    </form>
+
+                    <!-- Feedback -->
+                    <div id="cloze-feedback" class="hidden rounded-2xl p-4 text-sm space-y-1.5 border"></div>
+
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+                        <button onclick="revealClozeHint()" class="text-xs text-slate-400 hover:text-amber-300 flex items-center gap-1.5">
+                            <i data-lucide="lightbulb" class="w-4 h-4"></i> Hiện chữ cái đầu
+                        </button>
+                        <button onclick="generateClozeQuestion()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-colors">
+                            Câu tiếp theo <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: FULL GRAMMAR ==================== -->
+        <section id="tab-grammar" class="tab-panel hidden animate-fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Sidebar Topic List -->
+                <aside class="lg:col-span-4 bg-slate-900 border border-slate-800 rounded-3xl p-4 space-y-3 h-fit lg:sticky lg:top-24">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <i data-lucide="list-tree" class="w-4 h-4 text-indigo-400"></i>
+                            Chuyên đề ngữ pháp (<span id="grammar-count">0</span>)
+                        </h3>
+                        <span id="grammar-done-badge" class="text-[11px] font-semibold text-emerald-400">0 xong</span>
+                    </div>
+                    <select id="grammar-group-filter" onchange="renderGrammarSidebar()" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-indigo-500">
+                        <option value="all">Tất cả nhóm ngữ pháp</option>
+                        <option value="tenses">12 Thì Tiếng Anh (Tenses)</option>
+                        <option value="passive_reported">Bị động & Gián tiếp</option>
+                        <option value="conditionals">Câu điều kiện, Wish & Giả định thức</option>
+                        <option value="clauses">Mệnh đề quan hệ & Đảo ngữ</option>
+                        <option value="verbs">V-ing / To-V & Modal Verbs</option>
+                        <option value="pos">Mạo từ, Giới từ, Liên từ & So sánh</option>
+                        <option value="agreement">Hòa hợp S–V & Câu hỏi đuôi</option>
+                    </select>
+                    <div id="grammar-topic-list" class="space-y-1.5 max-h-[55vh] overflow-y-auto pr-1"></div>
+                </aside>
+
+                <!-- Detail Panel -->
+                <div class="lg:col-span-8 space-y-5">
+                    <div id="grammar-detail-card" class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-7 space-y-5">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: VIDEO (YOUTUBE & LOCAL PLAYER) ==================== -->
+        <section id="tab-movies" class="tab-panel hidden space-y-4 animate-fade-in">
+            <div id="movies-root"></div>
+        </section>
+
+        <!-- ==================== TAB 6: CINEMA (GENRE & LEARNED VOCAB) ==================== -->
+        <!-- ==================== TAB 7: 44 IPA SOUNDS CHART ==================== -->
+        <section id="tab-ipa" class="tab-panel hidden space-y-4 animate-fade-in">
+            <div id="ipa-root"></div>
+        </section>
+
+        <!-- ==================== TAB 8: SPEAKING & SING-ALONG ==================== -->
+        <section id="tab-speaking" class="tab-panel hidden space-y-4 animate-fade-in">
+            <div id="speaking-root"></div>
+        </section>
+
+        <!-- ==================== TAB 9: CHINESE HSK 3.0 ==================== -->
+        <section id="tab-zh" class="tab-panel hidden space-y-4 animate-fade-in">
+            <div id="zh-root"></div>
+        </section>
+
+        <!-- ==================== TAB 10: CANTONESE (廣東話 / 粵語) ==================== -->
+        <section id="tab-yue" class="tab-panel hidden space-y-4 animate-fade-in">
+            <div id="yue-root"></div>
+        </section>
+
+        <!-- ==================== TAB 11: VIETNAMESE DICTIONARY & CA DAO ==================== -->
+        <section id="tab-vi" class="tab-panel hidden space-y-4 animate-fade-in">
+            <div id="vi-root"></div>
+        </section>
+
+        <!-- ==================== TAB 9: VOCABULARY LIBRARY ==================== -->
+        <section id="tab-library" class="tab-panel hidden space-y-4 animate-fade-in">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="relative flex-1 max-w-md">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input id="lib-search" type="text" oninput="libPage = 1; renderLibrary()" placeholder="Tìm từ tiếng Anh, nghĩa tiếng Việt, chủ đề..." class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl pl-10 pr-4 py-2 text-xs sm:text-sm text-white focus:outline-none">
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="lib-level-filter" onchange="libPage = 1; renderLibrary()" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none">
+                        <option value="ALL">Mọi cấp độ</option>
+                        <option value="A1-A2">A1–A2</option>
+                        <option value="B1-B2">B1–B2</option>
+                        <option value="C1-C2">C1–C2</option>
+                        <option value="EXT">Mở rộng (20k)</option>
+                    </select>
+                    <select id="lib-status-filter" onchange="libPage = 1; renderLibrary()" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none">
+                        <option value="ALL">Mọi trạng thái</option>
+                        <option value="NEW">Mới</option>
+                        <option value="LEARNING">Đang học</option>
+                        <option value="MASTERED">Đã thuộc</option>
+                    </select>
+                    <span id="lib-total-badge" class="px-3 py-2 rounded-xl bg-slate-800 text-xs font-semibold text-slate-300">0 từ</span>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-slate-950/80 border-b border-slate-800 text-slate-400 text-[11px] uppercase tracking-wider">
+                            <tr>
+                                <th class="px-4 py-3">Từ vựng</th>
+                                <th class="px-4 py-3">Cấp độ</th>
+                                <th class="px-4 py-3">Nghĩa</th>
+                                <th class="px-4 py-3 hidden md:table-cell">Ví dụ</th>
+                                <th class="px-4 py-3">Trạng thái</th>
+                                <th class="px-4 py-3 text-right">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lib-table-body" class="divide-y divide-slate-800/70"></tbody>
+                    </table>
+                </div>
+                <!-- Pagination -->
+                <div class="flex items-center justify-between px-4 py-3 bg-slate-950/60 border-t border-slate-800 text-xs">
+                    <span id="lib-page-info" class="text-slate-400">Trang 1 / 1</span>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeLibPage(-1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium">← Trước</button>
+                        <button onclick="changeLibPage(1)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium">Sau →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== MODAL: DATA MANAGER (INDEXEDDB IMPORT / EXPORT) ==================== -->
+    <div id="data-manager-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-2xl p-6 shadow-2xl animate-fade-in max-h-[90vh] overflow-y-auto space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div>
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i data-lucide="database" class="w-5 h-5 text-emerald-400"></i>
+                        Quản lý dữ liệu 6.000 từ (IndexedDB)
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Lưu trữ không giới hạn offline trên trình duyệt • Hỗ trợ JSON & CSV (nạp nhiều file cùng lúc)</p>
+                </div>
+                <button onclick="closeDataManagerModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 text-center">
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3">
+                    <p class="text-[11px] text-slate-400">Tổng từ trong DB</p>
+                    <p id="dm-total-words" class="text-xl font-bold text-white mt-0.5">0</p>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3">
+                    <p class="text-[11px] text-slate-400">Đã thuộc</p>
+                    <p id="dm-mastered-words" class="text-xl font-bold text-emerald-400 mt-0.5">0</p>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3">
+                    <p class="text-[11px] text-slate-400">Bộ nhớ</p>
+                    <p class="text-sm font-bold text-indigo-400 mt-1.5">IndexedDB</p>
+                </div>
+            </div>
+
+            <!-- Import Dropzone -->
+            <div id="dm-dropzone" class="bg-slate-950/70 border-2 border-dashed border-slate-700 hover:border-emerald-500/60 rounded-2xl p-6 text-center transition-colors">
+                <i data-lucide="upload-cloud" class="w-10 h-10 text-emerald-400 mx-auto mb-2"></i>
+                <h4 class="text-sm font-semibold text-white">Nạp danh sách từ vựng (JSON hoặc CSV)</h4>
+                <p class="text-xs text-slate-400 mt-1 mb-4">
+                    Cấu trúc cột: <code class="text-emerald-300">word, ipa, pos, level, topic, meaning, collocation, exampleEn, exampleVi, syn, ant</code>
+                </p>
+                <label class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold cursor-pointer transition-colors">
+                    <i data-lucide="folder-open" class="w-4 h-4"></i> Chọn 1 hoặc nhiều file .JSON / .CSV
+                    <input type="file" id="dm-file-input" accept=".json,.csv" multiple class="hidden" onchange="handleBulkImport(event)">
+                </label>
+
+                <div id="dm-progress-wrap" class="hidden mt-4 text-left space-y-1.5">
+                    <div class="flex justify-between text-xs text-slate-300">
+                        <span id="dm-progress-text">Đang xử lý...</span>
+                        <span id="dm-progress-pct">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                        <div id="dm-progress-bar" class="bg-emerald-500 h-full transition-all duration-150" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Templates & Export -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <button onclick="loadBundledOxford()" class="sm:col-span-2 p-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-semibold flex items-center justify-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> Nạp lại bộ Oxford 5.943 từ có sẵn
+                </button>
+                <button onclick="downloadTemplate('json')" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium flex items-center justify-center gap-2">
+                    <i data-lucide="file-json" class="w-4 h-4 text-amber-400"></i> Tải file mẫu JSON
+                </button>
+                <button onclick="downloadTemplate('csv')" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium flex items-center justify-center gap-2">
+                    <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-400"></i> Tải file mẫu CSV
+                </button>
+                <button onclick="exportDatabaseBackup()" class="p-3 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 font-semibold flex items-center justify-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4"></i> Sao lưu kho từ (.JSON)
+                </button>
+                <button onclick="resetDatabase()" class="p-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-400 font-semibold flex items-center justify-center gap-2">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i> Xóa & Khôi phục 60 từ gốc
+                </button>
+                <button onclick="exportProgressBackup()" class="p-3 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 border border-sky-500/40 text-sky-300 font-semibold flex items-center justify-center gap-2">
+                    <i data-lucide="save" class="w-4 h-4"></i> Xuất tiến độ học (.JSON)
+                </button>
+                <label class="p-3 rounded-xl bg-sky-600/10 hover:bg-sky-600/20 border border-sky-500/30 text-sky-200 font-semibold flex items-center justify-center gap-2 cursor-pointer">
+                    <i data-lucide="folder-up" class="w-4 h-4"></i> Nhập lại tiến độ học
+                    <input type="file" accept=".json" class="hidden" onchange="importProgressBackup(event)">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: ADD SINGLE WORD ==================== -->
+    <div id="add-word-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl w-full max-w-lg p-6 shadow-2xl animate-fade-in max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-emerald-400"></i> Thêm từ vựng mới
+                </h3>
+                <button onclick="closeAddWordModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="add-word-form" onsubmit="handleAddWord(event)" class="space-y-3 text-xs">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-slate-400 block mb-1">Từ tiếng Anh *</label>
+                        <input id="nw-word" required type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="text-slate-400 block mb-1">Phiên âm IPA</label>
+                        <input id="nw-ipa" type="text" placeholder="/.../" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="text-slate-400 block mb-1">Cấp độ CEFR</label>
+                        <select id="nw-level" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none">
+                            <option value="A1-A2">A1-A2</option>
+                            <option value="B1-B2" selected>B1-B2</option>
+                            <option value="C1-C2">C1-C2</option>
+                            <option value="EXT">Mở rộng (20k)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-slate-400 block mb-1">Từ loại (pos)</label>
+                        <input id="nw-pos" type="text" placeholder="n / v / adj" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="text-slate-400 block mb-1">Chủ đề</label>
+                        <input id="nw-topic" type="text" placeholder="Giao tiếp..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-slate-400 block mb-1">Nghĩa tiếng Việt *</label>
+                    <input id="nw-meaning" required type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+                </div>
+                <div>
+                    <label class="text-slate-400 block mb-1">Collocation (cụm từ hay đi kèm)</label>
+                    <input id="nw-collocation" type="text" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none">
+                </div>
+                <div>
+                    <label class="text-slate-400 block mb-1">Câu ví dụ tiếng Anh *</label>
+                    <textarea id="nw-example-en" required rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"></textarea>
+                </div>
+                <div>
+                    <label class="text-slate-400 block mb-1">Dịch nghĩa câu ví dụ</label>
+                    <textarea id="nw-example-vi" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeAddWordModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium">Hủy</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Lưu vào IndexedDB</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- Preloaded Oxford 3000/5000 (5,943 entries) for instant offline file:// loading -->
+    <script src="oxford_6000_data.js"></script>
+    <script src="ext_vocab.js"></script>
+    <script src="ext_vi.js"></script>
+
+    <script>
+        // ============================================================
+        // 1. DEFAULT STARTER VOCABULARY (60 HIGH-FREQUENCY CEFR WORDS)
+        // ============================================================
+        const DEFAULT_VOCAB = [
+            // A1-A2 (20 words)
+            { id: 'd_1', word: 'Achieve', ipa: '/əˈtʃiːv/', pos: 'v', level: 'A1-A2', topic: 'Mục tiêu', meaning: 'Đạt được, giành được', collocation: 'achieve a goal', exampleEn: 'She worked hard to achieve her dream.', exampleVi: 'Cô ấy làm việc chăm chỉ để đạt được ước mơ.', syn: 'attain, accomplish', ant: 'fail' },
+            { id: 'd_2', word: 'Advice', ipa: '/ədˈvaɪs/', pos: 'n', level: 'A1-A2', topic: 'Giao tiếp', meaning: 'Lời khuyên', collocation: 'give someone advice', exampleEn: 'Thank you for your helpful advice.', exampleVi: 'Cảm ơn vì lời khuyên hữu ích của bạn.', syn: 'guidance, tip', ant: '—' },
+            { id: 'd_3', word: 'Agree', ipa: '/əˈɡriː/', pos: 'v', level: 'A1-A2', topic: 'Giao tiếp', meaning: 'Đồng ý, tán thành', collocation: 'agree with someone', exampleEn: 'I completely agree with your idea.', exampleVi: 'Tôi hoàn toàn đồng ý với ý tưởng của bạn.', syn: 'concur, accept', ant: 'disagree' },
+            { id: 'd_4', word: 'Allow', ipa: '/əˈlaʊ/', pos: 'v', level: 'A1-A2', topic: 'Quy định', meaning: 'Cho phép', collocation: 'allow someone to do', exampleEn: 'They do not allow smoking inside.', exampleVi: 'Họ không cho phép hút thuốc bên trong.', syn: 'permit, let', ant: 'forbid' },
+            { id: 'd_5', word: 'Benefit', ipa: '/ˈben.ɪ.fɪt/', pos: 'n/v', level: 'A1-A2', topic: 'Đời sống', meaning: 'Lợi ích; mang lại lợi ích', collocation: 'health benefits', exampleEn: 'Regular exercise brings many benefits.', exampleVi: 'Tập thể dục đều đặn mang lại nhiều lợi ích.', syn: 'advantage, gain', ant: 'harm' },
+            { id: 'd_6', word: 'Borrow', ipa: '/ˈbɒr.əʊ/', pos: 'v', level: 'A1-A2', topic: 'Hằng ngày', meaning: 'Mượn', collocation: 'borrow a book', exampleEn: 'Can I borrow your pen for a minute?', exampleVi: 'Tôi có thể mượn bút của bạn một lát không?', syn: '—', ant: 'lend' },
+            { id: 'd_7', word: 'Celebrate', ipa: '/ˈsel.ɪ.breɪt/', pos: 'v', level: 'A1-A2', topic: 'Văn hóa', meaning: 'Ăn mừng, kỷ niệm', collocation: 'celebrate a birthday', exampleEn: 'We will celebrate our success tonight.', exampleVi: 'Chúng tôi sẽ ăn mừng thành công tối nay.', syn: 'commemorate', ant: 'mourn' },
+            { id: 'd_8', word: 'Compare', ipa: '/kəmˈpeər/', pos: 'v', level: 'A1-A2', topic: 'Học tập', meaning: 'So sánh', collocation: 'compare A with B', exampleEn: 'Always compare prices before buying.', exampleVi: 'Luôn so sánh giá trước khi mua.', syn: 'contrast', ant: '—' },
+            { id: 'd_9', word: 'Confident', ipa: '/ˈkɒn.fɪ.dənt/', pos: 'adj', level: 'A1-A2', topic: 'Tính cách', meaning: 'Tự tin', collocation: 'feel confident about', exampleEn: 'She feels confident before the exam.', exampleVi: 'Cô ấy cảm thấy tự tin trước kỳ thi.', syn: 'self-assured', ant: 'nervous, shy' },
+            { id: 'd_10', word: 'Crowded', ipa: '/ˈkraʊ.dɪd/', pos: 'adj', level: 'A1-A2', topic: 'Du lịch', meaning: 'Đông đúc', collocation: 'crowded street', exampleEn: 'The bus is always crowded in the morning.', exampleVi: 'Xe buýt luôn đông đúc vào buổi sáng.', syn: 'packed, busy', ant: 'empty' },
+            { id: 'd_11', word: 'Decide', ipa: '/dɪˈsaɪd/', pos: 'v', level: 'A1-A2', topic: 'Công việc', meaning: 'Quyết định', collocation: 'decide to do something', exampleEn: 'We need to decide what to eat.', exampleVi: 'Chúng ta cần quyết định sẽ ăn gì.', syn: 'choose, determine', ant: 'hesitate' },
+            { id: 'd_12', word: 'Develop', ipa: '/dɪˈvel.əp/', pos: 'v', level: 'A1-A2', topic: 'Kỹ năng', meaning: 'Phát triển', collocation: 'develop a skill', exampleEn: 'Reading helps you develop your vocabulary.', exampleVi: 'Đọc sách giúp bạn phát triển vốn từ vựng.', syn: 'grow, build', ant: 'decline' },
+            { id: 'd_13', word: 'Environment', ipa: '/ɪnˈvaɪ.rən.mənt/', pos: 'n', level: 'A1-A2', topic: 'Thiên nhiên', meaning: 'Môi trường', collocation: 'protect the environment', exampleEn: 'We must protect the environment together.', exampleVi: 'Chúng ta phải cùng nhau bảo vệ môi trường.', syn: 'surroundings', ant: '—' },
+            { id: 'd_14', word: 'Experience', ipa: '/ɪkˈspɪə.ri.əns/', pos: 'n/v', level: 'A1-A2', topic: 'Công việc', meaning: 'Kinh nghiệm; trải nghiệm', collocation: 'work experience', exampleEn: 'That trip was an amazing experience.', exampleVi: 'Chuyến đi đó là một trải nghiệm tuyệt vời.', syn: 'background', ant: '—' },
+            { id: 'd_15', word: 'Improve', ipa: '/ɪmˈpruːv/', pos: 'v', level: 'A1-A2', topic: 'Học tập', meaning: 'Cải thiện, nâng cao', collocation: 'improve English skills', exampleEn: 'Daily practice will improve your speaking.', exampleVi: 'Luyện tập mỗi ngày sẽ cải thiện kỹ năng nói.', syn: 'enhance, boost', ant: 'worsen' },
+            { id: 'd_16', word: 'Include', ipa: '/ɪnˈkluːd/', pos: 'v', level: 'A1-A2', topic: 'Hằng ngày', meaning: 'Bao gồm', collocation: 'price includes breakfast', exampleEn: 'The tour does not include lunch.', exampleVi: 'Chuyến tham quan không bao gồm bữa trưa.', syn: 'contain, involve', ant: 'exclude' },
+            { id: 'd_17', word: 'Necessary', ipa: '/ˈnes.ə.ser.i/', pos: 'adj', level: 'A1-A2', topic: 'Học tập', meaning: 'Cần thiết', collocation: 'it is necessary to', exampleEn: 'Sleep is necessary for good health.', exampleVi: 'Giấc ngủ rất cần thiết cho sức khỏe tốt.', syn: 'essential, needed', ant: 'optional' },
+            { id: 'd_18', word: 'Opportunity', ipa: '/ˌɒp.əˈtjuː.nə.ti/', pos: 'n', level: 'A1-A2', topic: 'Sự nghiệp', meaning: 'Cơ hội', collocation: 'great opportunity', exampleEn: 'This job is a great opportunity for you.', exampleVi: 'Công việc này là cơ hội lớn cho bạn.', syn: 'chance', ant: '—' },
+            { id: 'd_19', word: 'Prepare', ipa: '/prɪˈpeər/', pos: 'v', level: 'A1-A2', topic: 'Học tập', meaning: 'Chuẩn bị', collocation: 'prepare for an exam', exampleEn: 'I am studying hard to prepare for the test.', exampleVi: 'Tôi đang học chăm để chuẩn bị cho bài kiểm tra.', syn: 'get ready', ant: '—' },
+            { id: 'd_20', word: 'Suggest', ipa: '/səˈdʒest/', pos: 'v', level: 'A1-A2', topic: 'Giao tiếp', meaning: 'Gợi ý, đề xuất', collocation: 'suggest doing something', exampleEn: 'I suggest taking a short break now.', exampleVi: 'Tôi đề xuất nghỉ giải lao một lát ngay bây giờ.', syn: 'propose, recommend', ant: '—' },
+
+            // B1-B2 (20 words)
+            { id: 'd_21', word: 'Adapt', ipa: '/əˈdæpt/', pos: 'v', level: 'B1-B2', topic: 'Công việc', meaning: 'Thích nghi, điều chỉnh', collocation: 'adapt to changes', exampleEn: 'Employees must adapt quickly to new technology.', exampleVi: 'Nhân viên phải thích nghi nhanh với công nghệ mới.', syn: 'adjust', ant: 'resist' },
+            { id: 'd_22', word: 'Analyze', ipa: '/ˈæn.əl.aɪz/', pos: 'v', level: 'B1-B2', topic: 'Học thuật', meaning: 'Phân tích', collocation: 'analyze data', exampleEn: 'We need to analyze the survey results carefully.', exampleVi: 'Chúng ta cần phân tích kỹ kết quả khảo sát.', syn: 'examine, evaluate', ant: 'ignore' },
+            { id: 'd_23', word: 'Approach', ipa: '/əˈprəʊtʃ/', pos: 'n/v', level: 'B1-B2', topic: 'Chiến lược', meaning: 'Cách tiếp cận; đến gần', collocation: 'practical approach', exampleEn: 'A different approach might solve this issue faster.', exampleVi: 'Một cách tiếp cận khác có thể giải quyết vấn đề nhanh hơn.', syn: 'method, strategy', ant: 'avoid' },
+            { id: 'd_24', word: 'Collaborate', ipa: '/kəˈlæb.ə.reɪt/', pos: 'v', level: 'B1-B2', topic: 'Công việc', meaning: 'Hợp tác, cộng tác', collocation: 'collaborate on a project', exampleEn: 'Two teams will collaborate to build the new app.', exampleVi: 'Hai nhóm sẽ hợp tác để xây dựng ứng dụng mới.', syn: 'cooperate', ant: 'compete' },
+            { id: 'd_25', word: 'Consistent', ipa: '/kənˈsɪs.tənt/', pos: 'adj', level: 'B1-B2', topic: 'Thói quen', meaning: 'Nhất quán, kiên trì đều đặn', collocation: 'consistent effort', exampleEn: 'Consistent practice leads to lasting fluency.', exampleVi: 'Luyện tập đều đặn dẫn đến sự lưu loát bền vững.', syn: 'steady, reliable', ant: 'inconsistent' },
+            { id: 'd_26', word: 'Contribute', ipa: '/kənˈtrɪb.juːt/', pos: 'v', level: 'B1-B2', topic: 'Xã hội', meaning: 'Đóng góp', collocation: 'contribute to success', exampleEn: 'Everyone can contribute to a greener city.', exampleVi: 'Ai cũng có thể đóng góp cho thành phố xanh hơn.', syn: 'donate, add', ant: 'withhold' },
+            { id: 'd_27', word: 'Crucial', ipa: '/ˈkruː.ʃəl/', pos: 'adj', level: 'B1-B2', topic: 'Học thuật', meaning: 'Rất quan trọng, thiết yếu', collocation: 'crucial role', exampleEn: 'Clear communication is crucial for teamwork.', exampleVi: 'Giao tiếp rõ ràng rất quan trọng cho làm việc nhóm.', syn: 'vital, critical', ant: 'trivial' },
+            { id: 'd_28', word: 'Determine', ipa: '/dɪˈtɜː.mɪn/', pos: 'v', level: 'B1-B2', topic: 'Tư duy', meaning: 'Xác định, quyết tâm', collocation: 'determine the cause', exampleEn: 'Experts are trying to determine the root cause.', exampleVi: 'Các chuyên gia đang cố xác định nguyên nhân gốc rễ.', syn: 'establish, decide', ant: 'guess' },
+            { id: 'd_29', word: 'Efficient', ipa: '/ɪˈfɪʃ.ənt/', pos: 'adj', level: 'B1-B2', topic: 'Công việc', meaning: 'Hiệu quả, tiết kiệm sức', collocation: 'energy efficient', exampleEn: 'This new workflow is much more efficient.', exampleVi: 'Quy trình mới này hiệu quả hơn nhiều.', syn: 'effective, productive', ant: 'wasteful' },
+            { id: 'd_30', word: 'Encourage', ipa: '/ɪnˈkʌr.ɪdʒ/', pos: 'v', level: 'B1-B2', topic: 'Giáo dục', meaning: 'Khuyến khích, động viên', collocation: 'encourage creativity', exampleEn: 'Teachers should encourage students to ask questions.', exampleVi: 'Giáo viên nên khuyến khích học sinh đặt câu hỏi.', syn: 'motivate, inspire', ant: 'discourage' },
+            { id: 'd_31', word: 'Establish', ipa: '/ɪˈstæb.lɪʃ/', pos: 'v', level: 'B1-B2', topic: 'Kinh doanh', meaning: 'Thiết lập, thành lập', collocation: 'establish a habit', exampleEn: 'It takes time to establish a daily reading habit.', exampleVi: 'Cần thời gian để thiết lập thói quen đọc hằng ngày.', syn: 'found, create', ant: 'abolish' },
+            { id: 'd_32', word: 'Evaluate', ipa: '/ɪˈvæl.ju.eɪt/', pos: 'v', level: 'B1-B2', topic: 'Học thuật', meaning: 'Đánh giá', collocation: 'evaluate performance', exampleEn: 'Managers evaluate team progress every month.', exampleVi: 'Quản lý đánh giá tiến độ nhóm hằng tháng.', syn: 'assess, judge', ant: 'neglect' },
+            { id: 'd_33', word: 'Flexible', ipa: '/ˈflek.sə.bəl/', pos: 'adj', level: 'B1-B2', topic: 'Công việc', meaning: 'Linh hoạt', collocation: 'flexible schedule', exampleEn: 'Remote work offers a very flexible schedule.', exampleVi: 'Làm việc từ xa mang lại lịch trình rất linh hoạt.', syn: 'adaptable', ant: 'rigid' },
+            { id: 'd_34', word: 'Impact', ipa: '/ˈɪm.pækt/', pos: 'n/v', level: 'B1-B2', topic: 'Xã hội', meaning: 'Tác động, ảnh hưởng', collocation: 'have an impact on', exampleEn: 'Social media has a huge impact on teenagers.', exampleVi: 'Mạng xã hội tác động rất lớn đến thanh thiếu niên.', syn: 'effect, influence', ant: '—' },
+            { id: 'd_35', word: 'Maintain', ipa: '/meɪnˈteɪn/', pos: 'v', level: 'B1-B2', topic: 'Kỹ năng', meaning: 'Duy trì, bảo trì', collocation: 'maintain a balance', exampleEn: 'It is important to maintain work-life balance.', exampleVi: 'Duy trì cân bằng công việc và cuộc sống rất quan trọng.', syn: 'preserve, sustain', ant: 'abandon' },
+            { id: 'd_36', word: 'Negotiate', ipa: '/nəˈɡəʊ.ʃi.eɪt/', pos: 'v', level: 'B1-B2', topic: 'Kinh doanh', meaning: 'Đàm phán, thương lượng', collocation: 'negotiate a contract', exampleEn: 'They plan to negotiate a better salary.', exampleVi: 'Họ dự định thương lượng mức lương tốt hơn.', syn: 'bargain, discuss', ant: '—' },
+            { id: 'd_37', word: 'Obstacle', ipa: '/ˈɒb.stə.kəl/', pos: 'n', level: 'B1-B2', topic: 'Động lực', meaning: 'Trở ngại, chướng ngại vật', collocation: 'overcome an obstacle', exampleEn: 'Fear of failure is the biggest obstacle.', exampleVi: 'Nỗi sợ thất bại là trở ngại lớn nhất.', syn: 'barrier, hurdle', ant: 'aid' },
+            { id: 'd_38', word: 'Perspective', ipa: '/pəˈspek.tɪv/', pos: 'n', level: 'B1-B2', topic: 'Tư duy', meaning: 'Góc nhìn, quan điểm', collocation: 'broaden perspective', exampleEn: 'Traveling gives you a fresh perspective on life.', exampleVi: 'Du lịch cho bạn góc nhìn mới mẻ về cuộc sống.', syn: 'viewpoint, angle', ant: '—' },
+            { id: 'd_39', word: 'Priority', ipa: '/praɪˈɒr.ə.ti/', pos: 'n', level: 'B1-B2', topic: 'Quản lý', meaning: 'Sự ưu tiên', collocation: 'top priority', exampleEn: 'Safety should always be our top priority.', exampleVi: 'An toàn luôn phải là ưu tiên hàng đầu.', syn: 'precedence', ant: '—' },
+            { id: 'd_40', word: 'Significant', ipa: '/sɪɡˈnɪf.ɪ.kənt/', pos: 'adj', level: 'B1-B2', topic: 'Học thuật', meaning: 'Đáng kể, quan trọng', collocation: 'significant progress', exampleEn: 'She made significant progress in English this year.', exampleVi: 'Cô ấy đã tiến bộ đáng kể môn tiếng Anh năm nay.', syn: 'notable, major', ant: 'insignificant' },
+
+            // C1-C2 (20 words)
+            { id: 'd_41', word: 'Ambiguous', ipa: '/æmˈbɪɡ.ju.əs/', pos: 'adj', level: 'C1-C2', topic: 'Học thuật', meaning: 'Mơ hồ, nước đôi', collocation: 'ambiguous statement', exampleEn: 'The instructions were too ambiguous to follow.', exampleVi: 'Hướng dẫn quá mơ hồ nên khó làm theo.', syn: 'vague, unclear', ant: 'explicit' },
+            { id: 'd_42', word: 'Articulate', ipa: '/ɑːˈtɪk.jʊ.lət/', pos: 'v/adj', level: 'C1-C2', topic: 'Giao tiếp', meaning: 'Diễn đạt lưu loát, rõ ràng', collocation: 'articulate an idea', exampleEn: 'She can articulate complex ideas with ease.', exampleVi: 'Cô ấy có thể diễn đạt các ý tưởng phức tạp dễ dàng.', syn: 'eloquent, express', ant: 'mumble' },
+            { id: 'd_43', word: 'Coherent', ipa: '/kəʊˈhɪə.rənt/', pos: 'adj', level: 'C1-C2', topic: 'Viết lách', meaning: 'Mạch lạc, chặt chẽ', collocation: 'coherent argument', exampleEn: 'Your essay needs a more coherent structure.', exampleVi: 'Bài luận của bạn cần cấu trúc mạch lạc hơn.', syn: 'logical, cohesive', ant: 'disjointed' },
+            { id: 'd_44', word: 'Comprehensive', ipa: '/ˌkɒm.prɪˈhen.sɪv/', pos: 'adj', level: 'C1-C2', topic: 'Học thuật', meaning: 'Toàn diện, đầy đủ', collocation: 'comprehensive guide', exampleEn: 'This is a comprehensive guide to English grammar.', exampleVi: 'Đây là hướng dẫn toàn diện về ngữ pháp tiếng Anh.', syn: 'thorough, complete', ant: 'partial' },
+            { id: 'd_45', word: 'Conscientious', ipa: '/ˌkɒn.ʃiˈen.ʃəs/', pos: 'adj', level: 'C1-C2', topic: 'Tính cách', meaning: 'Tận tâm, chu đáo, cẩn thận', collocation: 'conscientious worker', exampleEn: 'He is a conscientious learner who reviews daily.', exampleVi: 'Anh ấy là người học tận tâm, ôn bài mỗi ngày.', syn: 'diligent, meticulous', ant: 'careless' },
+            { id: 'd_46', word: 'Consolidate', ipa: '/kənˈsɒl.ɪ.deɪt/', pos: 'v', level: 'C1-C2', topic: 'Học tập', meaning: 'Củng cố, hợp nhất', collocation: 'consolidate knowledge', exampleEn: 'Reviewing flashcards helps consolidate your memory.', exampleVi: 'Ôn flashcard giúp củng cố trí nhớ của bạn.', syn: 'strengthen, merge', ant: 'weaken' },
+            { id: 'd_47', word: 'Deteriorate', ipa: '/dɪˈtɪə.ri.ə.reɪt/', pos: 'v', level: 'C1-C2', topic: 'Xã hội', meaning: 'Xấu đi, suy giảm', collocation: 'deteriorate rapidly', exampleEn: 'Air quality can deteriorate during rush hour.', exampleVi: 'Chất lượng không khí có thể xấu đi giờ cao điểm.', syn: 'worsen, decline', ant: 'improve' },
+            { id: 'd_48', word: 'Eloquent', ipa: '/ˈel.ə.kwənt/', pos: 'adj', level: 'C1-C2', topic: 'Giao tiếp', meaning: 'Hùng hồn, lưu loát', collocation: 'eloquent speech', exampleEn: 'The speaker delivered an eloquent speech on education.', exampleVi: 'Diễn giả có bài phát biểu hùng hồn về giáo dục.', syn: 'fluent, persuasive', ant: 'inarticulate' },
+            { id: 'd_49', word: 'Inevitable', ipa: '/ɪnˈev.ɪ.tə.bəl/', pos: 'adj', level: 'C1-C2', topic: 'Triết lý', meaning: 'Không thể tránh khỏi', collocation: 'inevitable consequence', exampleEn: 'Making mistakes is an inevitable part of learning.', exampleVi: 'Mắc lỗi là phần tất yếu của việc học.', syn: 'unavoidable', ant: 'preventable' },
+            { id: 'd_50', word: 'Meticulous', ipa: '/məˈtɪk.jʊ.ləs/', pos: 'adj', level: 'C1-C2', topic: 'Tính cách', meaning: 'Tỉ mỉ, kỹ lưỡng', collocation: 'meticulous planning', exampleEn: 'The project succeeded thanks to meticulous planning.', exampleVi: 'Dự án thành công nhờ lên kế hoạch tỉ mỉ.', syn: 'thorough, precise', ant: 'sloppy' },
+            { id: 'd_51', word: 'Mitigate', ipa: '/ˈmɪt.ɪ.ɡeɪt/', pos: 'v', level: 'C1-C2', topic: 'Chính sách', meaning: 'Giảm nhẹ, làm dịu bớt', collocation: 'mitigate risks', exampleEn: 'Early preparation helps mitigate potential risks.', exampleVi: 'Chuẩn bị sớm giúp giảm nhẹ các rủi ro tiềm ẩn.', syn: 'alleviate, reduce', ant: 'aggravate' },
+            { id: 'd_52', word: 'Nuance', ipa: '/ˈnjuː.ɑːns/', pos: 'n', level: 'C1-C2', topic: 'Ngôn ngữ', meaning: 'Sắc thái tinh tế', collocation: 'subtle nuance', exampleEn: 'Reading novels teaches the subtle nuance of English.', exampleVi: 'Đọc tiểu thuyết dạy sắc thái tinh tế của tiếng Anh.', syn: 'subtlety', ant: '—' },
+            { id: 'd_53', word: 'Persevere', ipa: '/ˌpɜː.sɪˈvɪər/', pos: 'v', level: 'C1-C2', topic: 'Động lực', meaning: 'Kiên trì, bền bỉ vượt khó', collocation: 'persevere despite obstacles', exampleEn: 'She continued to persevere despite the difficult exams.', exampleVi: 'Cô ấy vẫn kiên trì bất chấp các kỳ thi khó khăn.', syn: 'persist, endure', ant: 'give up' },
+            { id: 'd_54', word: 'Pragmatic', ipa: '/præɡˈmæt.ɪk/', pos: 'adj', level: 'C1-C2', topic: 'Tư duy', meaning: 'Thực tế, thực dụng', collocation: 'pragmatic approach', exampleEn: 'We need a pragmatic solution to finish on time.', exampleVi: 'Chúng ta cần giải pháp thực tế để hoàn thành đúng hạn.', syn: 'practical, realistic', ant: 'idealistic' },
+            { id: 'd_55', word: 'Resilient', ipa: '/rɪˈzɪl.jənt/', pos: 'adj', level: 'C1-C2', topic: 'Tính cách', meaning: 'Kiên cường, mau phục hồi', collocation: 'resilient mindset', exampleEn: 'Resilient people bounce back quickly from setbacks.', exampleVi: 'Người kiên cường phục hồi nhanh sau thất bại.', syn: 'tough, adaptable', ant: 'fragile' },
+            { id: 'd_56', word: 'Scrutinize', ipa: '/ˈskruː.tɪ.naɪz/', pos: 'v', level: 'C1-C2', topic: 'Học thuật', meaning: 'Xem xét kỹ lưỡng, soi xét', collocation: 'scrutinize details', exampleEn: 'Lawyers must scrutinize every clause in the contract.', exampleVi: 'Luật sư phải xem xét kỹ từng điều khoản hợp đồng.', syn: 'inspect, examine', ant: 'skim' },
+            { id: 'd_57', word: 'Substantial', ipa: '/səbˈstæn.ʃəl/', pos: 'adj', level: 'C1-C2', topic: 'Kinh doanh', meaning: 'Lớn lao, đáng kể', collocation: 'substantial increase', exampleEn: 'There has been a substantial increase in demand.', exampleVi: 'Đã có sự gia tăng đáng kể về nhu cầu.', syn: 'considerable, major', ant: 'minimal' },
+            { id: 'd_58', word: 'Synthesize', ipa: '/ˈsɪn.θə.saɪz/', pos: 'v', level: 'C1-C2', topic: 'Học thuật', meaning: 'Tổng hợp', collocation: 'synthesize information', exampleEn: 'Good researchers synthesize ideas from many sources.', exampleVi: 'Nhà nghiên cứu giỏi tổng hợp ý từ nhiều nguồn.', syn: 'combine, integrate', ant: 'separate' },
+            { id: 'd_59', word: 'Ubiquitous', ipa: '/juːˈbɪk.wɪ.təs/', pos: 'adj', level: 'C1-C2', topic: 'Công nghệ', meaning: 'Có mặt khắp nơi, phổ biến', collocation: 'ubiquitous technology', exampleEn: 'Smartphones have become ubiquitous in modern life.', exampleVi: 'Điện thoại thông minh đã phổ biến khắp đời sống hiện đại.', syn: 'omnipresent, everywhere', ant: 'rare' },
+            { id: 'd_60', word: 'Versatile', ipa: '/ˈvɜː.sə.taɪl/', pos: 'adj', level: 'C1-C2', topic: 'Kỹ năng', meaning: 'Đa năng, linh hoạt', collocation: 'versatile skill', exampleEn: 'English is a versatile skill in today’s global market.', exampleVi: 'Tiếng Anh là kỹ năng đa năng trên thị trường toàn cầu.', syn: 'adaptable, all-round', ant: 'limited' }
+        ];
+
+        // ============================================================
+        // 2. COMPREHENSIVE ENGLISH GRAMMAR TOPICS (24 TOPICS)
+        // ============================================================
+        const GRAMMAR_GROUPS = {
+            tenses: { label: '12 Thì Tiếng Anh', icon: 'clock', color: 'emerald' },
+            passive_reported: { label: 'Bị động & Gián tiếp', icon: 'repeat', color: 'sky' },
+            conditionals: { label: 'Điều kiện, Wish & Giả định', icon: 'git-branch', color: 'amber' },
+            clauses: { label: 'Mệnh đề & Đảo ngữ', icon: 'split', color: 'indigo' },
+            verbs: { label: 'V-ing/To-V & Modals', icon: 'zap', color: 'violet' },
+            pos: { label: 'Mạo từ, Giới từ, Liên từ', icon: 'layers', color: 'rose' },
+            agreement: { label: 'Hòa hợp S–V & Đuôi', icon: 'check-square', color: 'teal' }
+        };
+
+        const GRAMMAR_TOPICS = [
+            // --- 12 TENSES ---
+            {
+                id: 't1', group: 'tenses', title: '1. Hiện tại đơn (Present Simple)',
+                formula: '(+) S + V(s/es) | S + am/is/are\n(-) S + do/does + not + V | S + am/is/are + not\n(?) Do/Does + S + V?',
+                usage: ['Thói quen, hành động lặp đi lặp lại hằng ngày.', 'Sự thật hiển nhiên, chân lý khoa học.', 'Lịch trình tàu xe, máy bay, thời khóa biểu cố định.'],
+                signals: ['always', 'usually', 'often', 'sometimes', 'every day', 'rarely', 'never'],
+                mistake: 'Quên thêm s/es cho ngôi thứ 3 số ít (he/she/it) hoặc vẫn thêm s/es sau doesn’t.',
+                quizzes: [
+                    { q: 'Water ___ at 100 degrees Celsius.', opts: ['boil', 'boils', 'is boiling', 'boiled'], ans: 1, exp: 'Chân lý khoa học -> Hiện tại đơn, chủ ngữ "Water" không đếm được nên chia "boils".' },
+                    { q: 'My sister ___ coffee in the morning.', opts: ['don\'t drink', 'doesn\'t drinks', 'doesn\'t drink', 'isn\'t drink'], ans: 2, exp: 'Phủ định ngôi 3 số ít dùng "doesn\'t + V nguyên mẫu".' }
+                ]
+            },
+            {
+                id: 't2', group: 'tenses', title: '2. Hiện tại tiếp diễn (Present Continuous)',
+                formula: '(+) S + am/is/are + V-ing\n(-) S + am/is/are + not + V-ing\n(?) Am/Is/Are + S + V-ing?',
+                usage: ['Hành động đang diễn ra ngay tại thời điểm nói.', 'Kế hoạch chắc chắn trong tương lai gần.', 'Thói quen gây khó chịu đi với "always".'],
+                signals: ['now', 'right now', 'at the moment', 'at present', 'Look!', 'Listen!'],
+                mistake: 'Chia tiếp diễn cho động từ chỉ trạng thái (stative verbs) như know, believe, like, love, own.',
+                quizzes: [
+                    { q: 'Look! The bus ___ toward us.', opts: ['comes', 'is coming', 'came', 'has come'], ans: 1, exp: 'Có dấu hiệu "Look!" diễn tả hành động đang xảy ra -> dùng Hiện tại tiếp diễn.' }
+                ]
+            },
+            {
+                id: 't3', group: 'tenses', title: '3. Hiện tại hoàn thành (Present Perfect)',
+                formula: '(+) S + have/has + V3/ed\n(-) S + have/has + not + V3/ed\n(?) Have/Has + S + V3/ed?',
+                usage: ['Hành động bắt đầu trong quá khứ và còn tiếp diễn đến hiện tại.', 'Kinh nghiệm sống (chưa rõ thời điểm cụ thể).', 'Hành động vừa mới xảy ra hoặc để lại kết quả ở hiện tại.'],
+                signals: ['since', 'for', 'already', 'yet', 'just', 'ever', 'never', 'recently', 'so far'],
+                mistake: 'Dùng thì này với mốc thời gian xác định trong quá khứ (yesterday, last year, in 2020).',
+                quizzes: [
+                    { q: 'I ___ in Ho Chi Minh City for five years.', opts: ['live', 'lived', 'have lived', 'am living'], ans: 2, exp: 'Có "for five years" (khoảng thời gian kéo dài đến hiện tại) -> Hiện tại hoàn thành.' }
+                ]
+            },
+            {
+                id: 't4', group: 'tenses', title: '4. Hiện tại hoàn thành tiếp diễn',
+                formula: '(+) S + have/has + been + V-ing\n(-) S + have/has + not + been + V-ing\n(?) Have/Has + S + been + V-ing?',
+                usage: ['Nhấn mạnh tính liên tục, kéo dài của hành động từ quá khứ đến hiện tại (và còn tiếp diễn).'],
+                signals: ['all day', 'all morning', 'for ... now', 'since ...', 'how long'],
+                mistake: 'Dùng với động từ trạng thái (know, be, have nghĩa sở hữu).',
+                quizzes: [
+                    { q: 'She is tired because she ___ all afternoon.', opts: ['worked', 'has been working', 'works', 'is working'], ans: 1, exp: 'Nhấn mạnh quá trình làm việc liên tục suốt cả buổi chiều để lại hệ quả "is tired".' }
+                ]
+            },
+            {
+                id: 't5', group: 'tenses', title: '5. Quá khứ đơn (Past Simple)',
+                formula: '(+) S + V2/ed\n(-) S + did + not + V\n(?) Did + S + V?',
+                usage: ['Hành động đã xảy ra và chấm dứt hoàn toàn tại một thời điểm xác định trong quá khứ.'],
+                signals: ['yesterday', 'last week/month/year', 'ago', 'in 2019', 'when I was a child'],
+                mistake: 'Quên đưa động từ về nguyên mẫu sau "did / didn’t".',
+                quizzes: [
+                    { q: 'They ___ the project two days ago.', opts: ['finish', 'finished', 'have finished', 'were finishing'], ans: 1, exp: 'Có mốc "two days ago" xác định trong quá khứ -> Quá khứ đơn.' }
+                ]
+            },
+            {
+                id: 't6', group: 'tenses', title: '6. Quá khứ tiếp diễn (Past Continuous)',
+                formula: '(+) S + was/were + V-ing\n(-) S + was/were + not + V-ing\n(?) Was/Were + S + V-ing?',
+                usage: ['Hành động đang diễn ra tại một thời điểm cụ thể trong quá khứ.', 'Hành động đang diễn ra (QKTĐ) thì có hành động khác xen vào (QKĐ).'],
+                signals: ['at 8 pm yesterday', 'while', 'when', 'at that time'],
+                mistake: 'Dùng sai giữa "was" (I/he/she/it) và "were" (you/we/they).',
+                quizzes: [
+                    { q: 'While I ___ dinner, the phone rang.', opts: ['cooked', 'was cooking', 'cook', 'have cooked'], ans: 1, exp: 'Hành động nấu ăn đang diễn ra thì điện thoại reo chen vào -> was cooking.' }
+                ]
+            },
+            {
+                id: 't7', group: 'tenses', title: '7. Quá khứ hoàn thành (Past Perfect)',
+                formula: '(+) S + had + V3/ed\n(-) S + had + not + V3/ed\n(?) Had + S + V3/ed?',
+                usage: ['Hành động xảy ra và hoàn tất TRƯỚC một hành động hoặc mốc thời gian khác trong quá khứ.'],
+                signals: ['before', 'after', 'by the time', 'already', 'until then'],
+                mistake: 'Nhầm lẫn hành động nào xảy ra trước (QKHT) và sau (QKĐ).',
+                quizzes: [
+                    { q: 'By the time we arrived, the movie ___.', opts: ['started', 'had started', 'has started', 'was starting'], ans: 1, exp: 'Bộ phim bắt đầu trước khi chúng tôi đến -> had started.' }
+                ]
+            },
+            {
+                id: 't8', group: 'tenses', title: '8. Quá khứ hoàn thành tiếp diễn',
+                formula: '(+) S + had + been + V-ing\n(-) S + had + not + been + V-ing\n(?) Had + S + been + V-ing?',
+                usage: ['Nhấn mạnh quá trình kéo dài liên tục của một hành động trước một thời điểm trong quá khứ.'],
+                signals: ['for ... before', 'since', 'until then', 'how long ... before'],
+                mistake: 'Quên dùng "been" giữa "had" và "V-ing".',
+                quizzes: [
+                    { q: 'He ___ for two hours before his friend finally arrived.', opts: ['waited', 'had been waiting', 'was waiting', 'has waited'], ans: 1, exp: 'Nhấn mạnh quá trình chờ đợi liên tục 2 tiếng trước mốc quá khứ "arrived".' }
+                ]
+            },
+            {
+                id: 't9', group: 'tenses', title: '9. Tương lai đơn (Future Simple)',
+                formula: '(+) S + will + V\n(-) S + will + not (won\'t) + V\n(?) Will + S + V?',
+                usage: ['Quyết định tức thì tại thời điểm nói.', 'Dự đoán không có căn cứ rõ ràng, lời hứa, đề nghị.'],
+                signals: ['tomorrow', 'next week', 'probably', 'I think', 'I promise', 'soon'],
+                mistake: 'Dùng "will" trong mệnh đề thời gian bắt đầu bằng when/as soon as/before/if.',
+                quizzes: [
+                    { q: 'Don\'t worry, I ___ you as soon as I land.', opts: ['call', 'will call', 'called', 'am calling'], ans: 1, exp: 'Lời hứa ở mệnh đề chính dùng "will + V".' }
+                ]
+            },
+            {
+                id: 't10', group: 'tenses', title: '10. Tương lai tiếp diễn (Future Continuous)',
+                formula: '(+) S + will + be + V-ing\n(-) S + won\'t + be + V-ing\n(?) Will + S + be + V-ing?',
+                usage: ['Hành động sẽ đang diễn ra tại một thời điểm xác định trong tương lai.'],
+                signals: ['at this time tomorrow', 'at 9 am next Monday', 'all day tomorrow'],
+                mistake: 'Quên "be" sau "will".',
+                quizzes: [
+                    { q: 'At this time tomorrow, we ___ to Tokyo.', opts: ['fly', 'will fly', 'will be flying', 'are flying'], ans: 2, exp: 'Mốc "At this time tomorrow" -> Tương lai tiếp diễn.' }
+                ]
+            },
+            {
+                id: 't11', group: 'tenses', title: '11. Tương lai hoàn thành (Future Perfect)',
+                formula: '(+) S + will + have + V3/ed\n(-) S + won\'t + have + V3/ed\n(?) Will + S + have + V3/ed?',
+                usage: ['Hành động sẽ hoàn tất TRƯỚC một mốc thời gian hoặc hành động khác trong tương lai.'],
+                signals: ['by + mốc tương lai', 'by the end of', 'by the time + S + V(s/es)'],
+                mistake: 'Dùng "has" thay vì "have" sau "will" (luôn là will have V3).',
+                quizzes: [
+                    { q: 'By next June, she ___ her university degree.', opts: ['finishes', 'will finish', 'will have finished', 'finished'], ans: 2, exp: 'Có "By next June" (trước mốc tương lai) -> Tương lai hoàn thành.' }
+                ]
+            },
+            {
+                id: 't12', group: 'tenses', title: '12. Tương lai hoàn thành tiếp diễn',
+                formula: '(+) S + will + have + been + V-ing\n(-) S + won\'t + have + been + V-ing',
+                usage: ['Nhấn mạnh khoảng thời gian kéo dài của một hành động tính đến một mốc trong tương lai.'],
+                signals: ['by ... for ...', 'by next year ... for 10 years'],
+                mistake: 'Thiếu "have been" trước V-ing.',
+                quizzes: [
+                    { q: 'By December, I ___ at this company for three years.', opts: ['will work', 'will be working', 'will have been working', 'work'], ans: 2, exp: 'Kết hợp mốc tương lai "By December" và khoảng thời gian "for three years".' }
+                ]
+            },
+
+            // --- PASSIVE & REPORTED ---
+            {
+                id: 'p1', group: 'passive_reported', title: 'Câu bị động (Passive Voice)',
+                formula: 'S + be (chia theo thì) + V3/ed + (by O)\n• Hiện tại: is/are + V3 | Quá khứ: was/were + V3\n• Hoàn thành: have/has been + V3 | Modal: can/must be + V3',
+                usage: ['Nhấn mạnh đối tượng chịu tác động của hành động hoặc khi không biết/không cần nêu rõ người thực hiện.'],
+                signals: ['by + tân ngữ', 'chủ ngữ là vật/sự việc không tự thực hiện hành động'],
+                mistake: 'Quên động từ "be" hoặc dùng sai cột 3 của động từ bất quy tắc.',
+                quizzes: [
+                    { q: 'A new bridge ___ in our city right now.', opts: ['is building', 'is being built', 'has built', 'was built'], ans: 1, exp: 'Bị động của Hiện tại tiếp diễn: is/are + being + V3/ed.' }
+                ]
+            },
+            {
+                id: 'p2', group: 'passive_reported', title: 'Câu gián tiếp (Reported Speech)',
+                formula: 'S + said/told + (that) + S + V (lùi 1 thì)\n• am/is/are -> was/were | V1 -> V2 | will -> would | can -> could',
+                usage: ['Thuật lại lời nói của người khác (lùi thì, đổi đại từ và trạng từ chỉ thời gian/nơi chốn).'],
+                signals: ['said that', 'told me that', 'asked if/whether', 'the day before', 'the next day'],
+                mistake: 'Dùng "said me" (sai) -> phải dùng "told me" hoặc "said to me".',
+                quizzes: [
+                    { q: 'She said that she ___ the report the next day.', opts: ['will submit', 'would submit', 'submits', 'has submitted'], ans: 1, exp: 'Câu gián tiếp lùi thì "will" thành "would".' }
+                ]
+            },
+
+            // --- CONDITIONALS, WISH & SUBJUNCTIVE ---
+            {
+                id: 'c1', group: 'conditionals', title: 'Câu điều kiện Loại 0, 1, 2, 3 & Hỗn hợp',
+                formula: '• Loại 0 (sự thật): If + HTĐ, HTĐ\n• Loại 1 (có thể xảy ra): If + HTĐ, will + V\n• Loại 2 (trái HT): If + QKĐ (were), would + V\n• Loại 3 (trái QK): If + QKHT, would have + V3\n• Hỗn hợp (3→2): If + had V3, would + V (now)',
+                usage: ['Diễn tả giả thiết và kết quả tương ứng với mức độ thực tế ở hiện tại hoặc quá khứ.'],
+                signals: ['If', 'Unless (= If not)', 'As long as', 'Provided that'],
+                mistake: 'Dùng "will" hoặc "would" ngay trong mệnh đề "If".',
+                quizzes: [
+                    { q: 'If I had studied harder, I ___ a better job now.', opts: ['would have', 'would have had', 'will have', 'had'], ans: 0, exp: 'Điều kiện hỗn hợp (3→2): nguyên nhân quá khứ (had studied), kết quả hiện tại (now) -> would + V.' },
+                    { q: 'Unless you ___ now, you will miss the train.', opts: ['leave', 'don\'t leave', 'left', 'will leave'], ans: 0, exp: 'Unless = If... not nên không dùng phủ định đi kèm.' }
+                ]
+            },
+            {
+                id: 'c2', group: 'conditionals', title: 'Câu ước (Wish / If only)',
+                formula: '• Ước hiện tại: S + wish + S + V2/ed (were)\n• Ước quá khứ: S + wish + S + had + V3/ed\n• Ước tương lai: S + wish + S + would + V',
+                usage: ['Diễn tả mong ước trái với thực tế hiện tại, hối tiếc quá khứ hoặc phàn nàn tương lai.'],
+                signals: ['wish', 'if only'],
+                mistake: 'Quên lùi thì sau "wish".',
+                quizzes: [
+                    { q: 'I wish I ___ taller so I could play basketball better.', opts: ['am', 'was', 'were', 'had been'], ans: 2, exp: 'Ước trái thực tế hiện tại -> dùng "were" cho mọi ngôi trong văn phong chuẩn.' }
+                ]
+            },
+            {
+                id: 'c3', group: 'conditionals', title: 'Giả định thức (Subjunctive Mood)',
+                formula: '• It is essential/important/vital that + S + (should) + V nguyên mẫu\n• S + suggest/recommend/demand/insist that + S + (should) + V nguyên mẫu',
+                usage: ['Diễn tả yêu cầu, đề nghị, hoặc tầm quan trọng mang tính trang trọng.'],
+                signals: ['essential that', 'recommend that', 'insist that', 'It is high time + S + V2/ed'],
+                mistake: 'Chia s/es cho động từ trong mệnh đề "that" (vd: "that he goes" -> sai, đúng là "that he go").',
+                quizzes: [
+                    { q: 'The doctor recommended that he ___ more rest.', opts: ['takes', 'take', 'took', 'taking'], ans: 1, exp: 'Giả định thức sau "recommend that" -> dùng động từ nguyên mẫu không "to" (take).' }
+                ]
+            },
+
+            // --- CLAUSES & INVERSION ---
+            {
+                id: 'cl1', group: 'clauses', title: 'Mệnh đề quan hệ (Relative Clauses)',
+                formula: '• who (người - S/O) | whom (người - O) | which (vật)\n• whose + N (sở hữu) | where (nơi chốn) | when (thời gian) | that (người/vật)',
+                usage: ['Nối hai câu bằng đại từ quan hệ để bổ sung thông tin cho danh từ đứng trước.'],
+                signals: ['who', 'which', 'that', 'whose', 'where', 'when'],
+                mistake: 'Dùng "that" ngay sau dấu phẩy (mệnh đề không xác định) hoặc sau giới từ.',
+                quizzes: [
+                    { q: 'The laptop, ___ I bought last week, is very fast.', opts: ['that', 'which', 'who', 'where'], ans: 1, exp: 'Sau dấu phẩy (mệnh đề không xác định) chỉ vật -> dùng "which", không dùng "that".' }
+                ]
+            },
+            {
+                id: 'cl2', group: 'clauses', title: 'Đảo ngữ (Inversion)',
+                formula: '• Never/Rarely/Seldom/Little + trợ ĐT + S + V\n• Not only + trợ ĐT + S + V, but S also + V\n• Hardly had S + V3 when S + V2\n• No sooner had S + V3 than S + V2',
+                usage: ['Nhấn mạnh ý phủ định hoặc tính khẩn trương trong văn phong học thuật/trang trọng.'],
+                signals: ['Never', 'Rarely', 'Seldom', 'Not only', 'No sooner', 'Only after'],
+                mistake: 'Đưa trạng từ phủ định lên đầu câu nhưng quên đảo trợ động từ trước chủ ngữ.',
+                quizzes: [
+                    { q: 'Never ___ such an inspiring presentation before.', opts: ['I have seen', 'have I seen', 'I saw', 'did I saw'], ans: 1, exp: '"Never" đứng đầu câu -> đảo trợ động từ "have" lên trước "I".' }
+                ]
+            },
+
+            // --- VERBS ---
+            {
+                id: 'v1', group: 'verbs', title: 'Danh động từ (V-ing) vs To-V',
+                formula: '• V-ing sau: enjoy, avoid, mind, suggest, finish, consider, look forward to, be used to\n• To-V sau: decide, want, plan, promise, refuse, manage, hope, afford',
+                usage: ['Kết hợp hai động từ hoặc động từ sau giới từ đúng cấu trúc.'],
+                signals: ['enjoy doing', 'look forward to doing', 'decide to do', 'used to do'],
+                mistake: 'Nhầm "look forward to" dùng To-V -> thực tế "to" ở đây là giới từ nên đi với V-ing.',
+                quizzes: [
+                    { q: 'I am really looking forward to ___ you next week.', opts: ['meet', 'meeting', 'met', 'to meet'], ans: 1, exp: 'Cấu trúc "look forward to + V-ing".' }
+                ]
+            },
+            {
+                id: 'v2', group: 'verbs', title: 'Động từ khuyết thiếu (Modal Verbs)',
+                formula: '• Hiện tại: must / have to / should / may / might / can\n• Quá khứ: must have + V3 (chắc hẳn đã) | might have + V3 (có lẽ đã) | should have + V3 (lẽ ra nên)',
+                usage: ['Diễn tả nghĩa vụ, lời khuyên, khả năng và suy đoán về hiện tại hoặc quá khứ.'],
+                signals: ['must have', 'can\'t have', 'should have', 'ought to'],
+                mistake: 'Thêm "to" sau must/can/should hoặc quên V3 sau "have".',
+                quizzes: [
+                    { q: 'The ground is wet. It ___ heavily last night.', opts: ['must rain', 'must have rained', 'should rain', 'can rain'], ans: 1, exp: 'Suy đoán có căn cứ về quá khứ -> must have + V3/ed.' }
+                ]
+            },
+
+            // --- ARTICLES, PREPOSITIONS, CONJUNCTIONS & COMPARISONS ---
+            {
+                id: 'ps1', group: 'pos', title: 'Mạo từ (a / an / the / Ø)',
+                formula: '• a/an: danh từ đếm được số ít, nhắc lần đầu (an + âm nguyên âm u,e,o,a,i)\n• the: đã xác định, duy nhất, so sánh nhất, nhạc cụ\n• Ø: danh từ số nhiều/không đếm được nói chung',
+                usage: ['Xác định danh từ cụ thể hay nói chung trong câu.'],
+                signals: ['an hour', 'a university', 'the sun', 'the best'],
+                mistake: 'Chọn a/an dựa vào chữ cái thay vì ÂM phát âm (vd: an hour, a university).',
+                quizzes: [
+                    { q: 'It takes about ___ hour to get to the airport.', opts: ['a', 'an', 'the', 'Ø'], ans: 1, exp: '"hour" có âm /h/ câm, bắt đầu bằng nguyên âm /aʊ/ -> dùng "an".' }
+                ]
+            },
+            {
+                id: 'ps2', group: 'pos', title: 'Giới từ (in / on / at & đi kèm)',
+                formula: '• Thời gian: at (giờ) | on (ngày, thứ) | in (tháng, năm, mùa)\n• Đi kèm: good at, interested in, depend on, responsible for, proud of',
+                usage: ['Chỉ thời gian, nơi chốn và tạo cụm tính từ/động từ cố định.'],
+                signals: ['at 7 pm', 'on Monday', 'in 2026', 'depend on', 'interested in'],
+                mistake: 'Dùng "depend of" thay vì "depend on", hoặc "in Monday" thay vì "on Monday".',
+                quizzes: [
+                    { q: 'Our picnic depends ___ the weather tomorrow.', opts: ['of', 'in', 'on', 'at'], ans: 2, exp: 'Cụm cố định: depend on (phụ thuộc vào).' }
+                ]
+            },
+            {
+                id: 'ps3', group: 'pos', title: 'Liên từ & Từ nối (Conjunctions)',
+                formula: '• Although/Though + S + V ↔ Despite/In spite of + N/V-ing\n• Because + S + V ↔ Because of/Due to + N/V-ing\n• Both... and | Either... or | Neither... nor',
+                usage: ['Liên kết ý tương phản, nguyên nhân – kết quả và bổ sung logic trong câu.'],
+                signals: ['although', 'despite', 'because of', 'however', 'therefore'],
+                mistake: 'Dùng "Although..., but..." chung một câu (thừa từ nối).',
+                quizzes: [
+                    { q: '___ the heavy rain, they still went hiking.', opts: ['Although', 'Despite', 'Because', 'Even though'], ans: 1, exp: '"the heavy rain" là cụm danh từ -> dùng "Despite" (hoặc In spite of).' }
+                ]
+            },
+            {
+                id: 'ps4', group: 'pos', title: 'Câu so sánh (Comparisons)',
+                formula: '• So sánh bằng: as + adj/adv + as\n• So sánh hơn: adj-er / more adj + than\n• So sánh nhất: the adj-est / the most adj\n• So sánh kép: The + hơn, the + hơn',
+                usage: ['So sánh đặc điểm, số lượng hoặc mức độ giữa hai hay nhiều đối tượng.'],
+                signals: ['than', 'the most', 'as ... as', 'the more ... the better'],
+                mistake: 'Viết "more better" hoặc quên "the" trước so sánh nhất.',
+                quizzes: [
+                    { q: 'The more you practice, ___ you become.', opts: ['fluent', 'more fluent', 'the more fluent', 'the most fluent'], ans: 2, exp: 'So sánh kép: The + hơn, the + hơn -> the more fluent.' }
+                ]
+            },
+
+            // --- AGREEMENT & TAG QUESTIONS ---
+            {
+                id: 'ag1', group: 'agreement', title: 'Hòa hợp Chủ ngữ – Động từ',
+                formula: '• Each/Every/Everyone + V số ít\n• A number of + N số nhiều + V số nhiều\n• The number of + N số nhiều + V số ít\n• Neither A nor B + V chia theo B',
+                usage: ['Đảm bảo động từ chia đúng số ít/nhiều tương ứng với chủ ngữ chính.'],
+                signals: ['Everyone', 'The number of', 'A number of', 'Neither ... nor'],
+                mistake: 'Thấy danh từ số nhiều gần động từ nên chia sai (vd: "The number of students are..." -> đúng là "is").',
+                quizzes: [
+                    { q: 'The number of online learners ___ increasing rapidly.', opts: ['is', 'are', 'were', 'have'], ans: 0, exp: '"The number of + N số nhiều" luôn đi với động từ số ít ("is").' }
+                ]
+            },
+            {
+                id: 'ag2', group: 'agreement', title: 'Câu hỏi đuôi (Tag Questions)',
+                formula: '• Khẳng định, trợ ĐT phủ định + S?\n• Phủ định, trợ ĐT khẳng định + S?\n• Đặc biệt: I am ..., aren\'t I? | Let\'s ..., shall we?',
+                usage: ['Xác nhận lại thông tin hoặc tìm kiếm sự đồng tình trong giao tiếp.'],
+                signals: ['don\'t you?', 'isn\'t it?', 'shall we?', 'aren\'t I?'],
+                mistake: 'Quên các từ mang nghĩa phủ định như never, rarely, seldom, hardly (đuôi phải ở dạng khẳng định).',
+                quizzes: [
+                    { q: 'Let\'s review these words together, ___?', opts: ['will we', 'shall we', 'don\'t we', 'aren\'t we'], ans: 1, exp: 'Câu rủ "Let\'s ..." luôn có câu hỏi đuôi là "shall we?".' }
+                ]
+            }
+        ];
+
+        // ============================================================
+        // 3. INDEXEDDB STORAGE LAYER (6,000+ WORDS OFFLINE)
+        // ============================================================
+        const DB_NAME = 'LexiGramDB';
+        const DB_VERSION = 1;
+        let dbInstance = null;
+
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                if (dbInstance) return resolve(dbInstance);
+                const req = indexedDB.open(DB_NAME, DB_VERSION);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('vocab')) {
+                        const store = db.createObjectStore('vocab', { keyPath: 'id' });
+                        store.createIndex('word', 'word', { unique: false });
+                        store.createIndex('level', 'level', { unique: false });
+                    }
+                };
+                req.onsuccess = (e) => {
+                    dbInstance = e.target.result;
+                    resolve(dbInstance);
+                };
+                req.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        async function dbGetAllVocab() {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction('vocab', 'readonly');
+                const req = tx.objectStore('vocab').getAll();
+                req.onsuccess = () => resolve(req.result || []);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function dbPutVocab(wordObj) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction('vocab', 'readwrite');
+                tx.objectStore('vocab').put(wordObj);
+                tx.oncomplete = () => resolve(true);
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function dbDeleteVocab(id) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction('vocab', 'readwrite');
+                tx.objectStore('vocab').delete(id);
+                tx.oncomplete = () => resolve(true);
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function dbBulkPutVocab(wordsArray, onProgress) {
+            const db = await openDB();
+            const chunkSize = 300;
+            for (let i = 0; i < wordsArray.length; i += chunkSize) {
+                const chunk = wordsArray.slice(i, i + chunkSize);
+                await new Promise((resolve, reject) => {
+                    const tx = db.transaction('vocab', 'readwrite');
+                    const store = tx.objectStore('vocab');
+                    chunk.forEach(item => store.put(item));
+                    tx.oncomplete = resolve;
+                    tx.onerror = reject;
+                });
+                if (onProgress) onProgress(Math.min(i + chunkSize, wordsArray.length), wordsArray.length);
+            }
+        }
+
+        async function dbClearVocab() {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction('vocab', 'readwrite');
+                tx.objectStore('vocab').clear();
+                tx.oncomplete = resolve;
+                tx.onerror = reject;
+            });
+        }
+
+        // ============================================================
+        // 4. STATE, SM-2 SRS ENGINE & INITIALIZATION
+        // ============================================================
+        const STORAGE_KEY = 'lexigram_6000_state_v2';
+        const DAY_MS = 24 * 60 * 60 * 1000;
+
+        let appState = {
+            xp: 0,
+            streak: 1,
+            lastStudyDate: new Date().toDateString(),
+            startDate: new Date().toISOString().slice(0, 10),
+            dailyNewGoal: 20,
+            dailyReviewCap: 100,
+            dailyStats: { date: new Date().toISOString().slice(0, 10), newIds: [], reviewIds: [] },
+            vocabProgress: {}, // id -> status string ('NEW'|'LEARNING'|'MASTERED')
+            srsData: {},       // id -> { interval, ease, reps, nextReview }
+            grammarCompleted: []
+        };
+
+        let allVocab = [...DEFAULT_VOCAB];
+        let filteredVocab = [...DEFAULT_VOCAB];
+        let currentCardIndex = 0;
+        let isCardFlipped = false;
+
+        let currentGrammarId = GRAMMAR_TOPICS[0].id;
+        let libPage = 1;
+        const LIB_PAGE_SIZE = 30;
+
+        let clozeState = {
+            word: null,
+            sentence: '',
+            masked: '',
+            answered: false,
+            hintShown: false,
+            score: 0,
+            streak: 0,
+            total: 0
+        };
+
+        function escHtml(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[c]));
+        }
+
+        function escJsAttr(s) {
+            return String(s ?? '')
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '&quot;')
+                .replace(/\r?\n/g, ' ');
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = { ...appState, ...parsed };
+                }
+            } catch (e) {
+                console.warn('Could not load state:', e);
+            }
+            document.getElementById('header-xp').textContent = appState.xp;
+            document.getElementById('header-streak').textContent = appState.streak;
+        }
+
+        function recordStudyActivity() {
+            const today = new Date().toDateString();
+            if (appState.lastStudyDate !== today) {
+                const yesterday = new Date(Date.now() - DAY_MS).toDateString();
+                appState.streak = appState.lastStudyDate === yesterday ? (appState.streak || 0) + 1 : 1;
+                appState.lastStudyDate = today;
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn('Could not save state:', e);
+            }
+            document.getElementById('header-xp').textContent = appState.xp;
+            document.getElementById('header-streak').textContent = appState.streak;
+        }
+
+        function addXP(amount) {
+            recordStudyActivity();
+            appState.xp = (appState.xp || 0) + amount;
+            saveState();
+        }
+
+        function getWordStatus(id) {
+            return appState.vocabProgress[id] || 'NEW';
+        }
+
+        function isWordDue(id) {
+            const srs = appState.srsData[id];
+            if (!srs) return false; // Never-studied words are NEW, not overdue reviews
+            return Date.now() >= (srs.nextReview || 0);
+        }
+
+        function computeSM2(prev, rating) {
+            let ease = prev ? prev.ease : 2.5;
+            let reps = prev ? prev.reps : 0;
+            let interval = prev ? prev.interval : 0; // days
+
+            if (rating === 'forget') {
+                reps = 0;
+                interval = 0;
+                ease = Math.max(1.3, ease - 0.2);
+                return { ease, reps, interval, nextReview: Date.now() + 10 * 60 * 1000, label: '10 phút', status: 'LEARNING' };
+            } else if (rating === 'hard') {
+                reps = Math.max(1, reps);
+                interval = interval < 1 ? 1 : Math.round(interval * 1.2);
+                ease = Math.max(1.3, ease - 0.15);
+                return { ease, reps, interval, nextReview: Date.now() + interval * DAY_MS, label: `${interval} ngày`, status: interval >= 21 ? 'MASTERED' : 'LEARNING' };
+            } else if (rating === 'good') {
+                reps += 1;
+                if (reps === 1) interval = 1;
+                else if (reps === 2) interval = 4;
+                else interval = Math.round(interval * ease);
+                return { ease, reps, interval, nextReview: Date.now() + interval * DAY_MS, label: `${interval} ngày`, status: interval >= 21 ? 'MASTERED' : 'LEARNING' };
+            } else {
+                // easy
+                reps += 1;
+                interval = interval < 1 ? 7 : Math.round(interval * ease * 1.3);
+                ease = Math.min(3.2, ease + 0.15);
+                return { ease, reps, interval, nextReview: Date.now() + interval * DAY_MS, label: `${interval} ngày`, status: interval >= 21 ? 'MASTERED' : 'LEARNING' };
+            }
+        }
+
+        function normalizeCEFR(raw) {
+            const val = String(raw || '').trim().toUpperCase();
+            if (val === 'EXT') return 'EXT';
+            if (val.startsWith('A1') || val.startsWith('A2')) return 'A1-A2';
+            if (val.startsWith('B1') || val.startsWith('B2')) return 'B1-B2';
+            if (val.startsWith('C1') || val.startsWith('C2')) return 'C1-C2';
+            return 'B1-B2';
+        }
+
+        async function initAppData() {
+            loadState();
+            try {
+                let stored = await dbGetAllVocab();
+                const hasOxfordBundle = Array.isArray(window.OXFORD_6000_DATA) && window.OXFORD_6000_DATA.length > 0;
+                if ((!stored || stored.length === 0) && hasOxfordBundle) {
+                    await dbBulkPutVocab(window.OXFORD_6000_DATA);
+                    stored = window.OXFORD_6000_DATA;
+                } else if (stored && stored.length <= DEFAULT_VOCAB.length && hasOxfordBundle) {
+                    await dbBulkPutVocab(window.OXFORD_6000_DATA);
+                    stored = await dbGetAllVocab();
+                } else if (!stored || stored.length === 0) {
+                    await dbBulkPutVocab(DEFAULT_VOCAB);
+                    stored = [...DEFAULT_VOCAB];
+                }
+                // Sync updated bilingual meanings (meaning + defEn) from OXFORD_6000_DATA into IndexedDB
+                if (hasOxfordBundle) {
+                    const oxMap = new Map(window.OXFORD_6000_DATA.map(w => [w.id, w]));
+                    const oxUpd = [];
+                    stored.forEach(w => {
+                        const fresh = oxMap.get(w.id);
+                        if (fresh && (w.meaning !== fresh.meaning || (fresh.defEn && w.defEn !== fresh.defEn))) {
+                            w.meaning = fresh.meaning;
+                            if (fresh.defEn) w.defEn = fresh.defEn;
+                            oxUpd.push(w);
+                        }
+                    });
+                    if (oxUpd.length) await dbBulkPutVocab(oxUpd);
+                }
+                if (Array.isArray(window.EXT_VOCAB) && window.EXT_VOCAB.length > 0) {
+                    const keep = new Set(window.EXT_VOCAB.map(w => w.id));
+                    const stale = stored.filter(w => w.level === 'EXT' && !keep.has(w.id));
+                    if (stale.length) {
+                        const db0 = await openDB();
+                        await new Promise((res, rej) => {
+                            const tx = db0.transaction('vocab', 'readwrite');
+                            const os = tx.objectStore('vocab');
+                            stale.forEach(w => os.delete(w.id));
+                            tx.oncomplete = res;
+                            tx.onerror = rej;
+                        });
+                        const sid = new Set(stale.map(w => w.id));
+                        stored = stored.filter(w => !sid.has(w.id));
+                    }
+                    const vi = window.EXT_VI || {};
+                    const extMap = new Map(window.EXT_VOCAB.map(w => [w.id, w]));
+                    const have = new Set(stored.map(w => w.id));
+                    const add = window.EXT_VOCAB.filter(w => !have.has(w.id));
+                    const upd = [];
+                    stored.forEach(w => {
+                        if (w.level !== 'EXT') return;
+                        const fresh = extMap.get(w.id);
+                        const viTxt = vi[w.id] || (fresh && fresh.meaning);
+                        const defEn = (fresh && fresh.defEn) || w.defEn;
+                        if ((viTxt && w.meaning !== viTxt) || (defEn && w.defEn !== defEn)) {
+                            if (defEn) w.defEn = defEn;
+                            if (viTxt) w.meaning = viTxt;
+                            upd.push(w);
+                        }
+                    });
+                    add.forEach(w => {
+                        if (vi[w.id] && !w.defEn) { w.defEn = w.meaning; w.meaning = vi[w.id]; }
+                    });
+                    if (add.length || upd.length) {
+                        await dbBulkPutVocab([...add, ...upd]);
+                        stored = stored.concat(add);
+                    }
+                }
+                allVocab = stored;
+                filteredVocab = [...allVocab];
+            } catch (err) {
+                console.warn('IndexedDB fallback:', err);
+                allVocab = (Array.isArray(window.OXFORD_6000_DATA) && window.OXFORD_6000_DATA.length > 0)
+                    ? window.OXFORD_6000_DATA
+                    : [...DEFAULT_VOCAB];
+                filteredVocab = [...allVocab];
+            }
+            updateDashboardStats();
+            renderDashboardGrammarGroups();
+            renderGrammarSidebar();
+            renderGrammarDetail(currentGrammarId);
+            renderFlashcard();
+            generateClozeQuestion();
+            renderLibrary();
+            switchTab('dashboard');
+            setupDragAndDrop();
+            lucide.createIcons();
+        }
+
+        // ============================================================
+        // 5. NAVIGATION & DASHBOARD
+        // ============================================================
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+            const target = document.getElementById(`tab-${tabId}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.classList.add('bg-emerald-500/15', 'text-emerald-300');
+                    btn.classList.remove('text-slate-400', 'hover:text-white');
+                } else {
+                    btn.classList.remove('bg-emerald-500/15', 'text-emerald-300');
+                    btn.classList.add('text-slate-400', 'hover:text-white');
+                }
+            });
+
+            if (tabId === 'dashboard') updateDashboardStats();
+            if (tabId === 'vocab') renderFlashcard();
+            if (tabId === 'library') renderLibrary();
+            if (tabId === 'movies' && window.renderMovies) renderMovies();
+            if (tabId === 'ipa' && window.renderIPA) renderIPA();
+            if (tabId === 'speaking' && window.renderSpeaking) renderSpeaking();
+            if (tabId === 'zh' && window.renderChinese) renderChinese();
+            if (tabId === 'yue' && window.renderCantonese) renderCantonese();
+            if (tabId === 'vi' && window.renderVietnamese) renderVietnamese();
+            lucide.createIcons();
+        }
+
+        function updateDashboardStats() {
+            const total = allVocab.length;
+            const mastered = allVocab.filter(w => getWordStatus(w.id) === 'MASTERED').length;
+            const due = allVocab.filter(w => isWordDue(w.id)).length;
+            const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+
+            document.getElementById('stat-total-vocab').textContent = total.toLocaleString('vi-VN');
+            document.getElementById('stat-mastered-vocab').textContent = mastered.toLocaleString('vi-VN');
+            document.getElementById('stat-mastered-bar').style.width = `${pct}%`;
+            document.getElementById('stat-due-vocab').textContent = due.toLocaleString('vi-VN');
+            document.getElementById('stat-grammar-progress').textContent = `${appState.grammarCompleted.length} / ${GRAMMAR_TOPICS.length}`;
+
+            // Daily study plan update
+            ensureTodayStats();
+            const newGoal = Math.max(1, Number(appState.dailyNewGoal) || 20);
+            const revCap = Math.max(10, Number(appState.dailyReviewCap) || 100);
+            const newDone = appState.dailyStats.newIds.length;
+            const revDone = appState.dailyStats.reviewIds.length;
+            const newPct = Math.min(100, Math.round((newDone / newGoal) * 100));
+            const revPct = Math.min(100, Math.round((revDone / revCap) * 100));
+
+            document.getElementById('plan-new-text').textContent = `${newDone} / ${newGoal}`;
+            document.getElementById('plan-new-bar').style.width = `${newPct}%`;
+            document.getElementById('plan-review-text').textContent = `${revDone} / ${revCap}`;
+            document.getElementById('plan-review-bar').style.width = `${revPct}%`;
+
+            const startTs = new Date(appState.startDate || new Date().toISOString().slice(0, 10)).getTime();
+            const daysElapsed = Math.max(1, Math.floor((Date.now() - startTs) / DAY_MS) + 1);
+            const learnedTotal = allVocab.filter(w => getWordStatus(w.id) !== 'NEW').length;
+            const expectedByNow = Math.min(total, daysElapsed * newGoal);
+            const remaining = Math.max(0, total - learnedTotal);
+            const daysLeft = Math.ceil(remaining / newGoal);
+            const paceBadge = document.getElementById('plan-pace-badge');
+            if (learnedTotal >= expectedByNow || newDone >= newGoal) {
+                paceBadge.textContent = 'Đúng hạn';
+                paceBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+            } else {
+                const behind = expectedByNow - learnedTotal;
+                paceBadge.textContent = `Trễ ${behind} từ`;
+                paceBadge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30';
+            }
+            document.getElementById('plan-eta-text').textContent =
+                `Mục tiêu ${newGoal} từ mới/ngày • Giới hạn ${revCap} ôn/ngày • Còn ${remaining.toLocaleString('vi-VN')} từ (~${daysLeft} ngày)`;
+
+            const levels = [
+                { key: 'A1-A2', title: 'A1–A2 • Cơ bản', desc: 'Nền tảng giao tiếp hằng ngày', color: 'emerald' },
+                { key: 'B1-B2', title: 'B1–B2 • Trung cấp', desc: 'Từ vựng học tập, công việc & IELTS', color: 'indigo' },
+                { key: 'C1-C2', title: 'C1–C2 • Nâng cao', desc: 'Học thuật, diễn đạt sắc thái tinh tế', color: 'amber' },
+                { key: 'EXT', title: 'Mở rộng • 20k', desc: 'Từ tần suất cao trong phim & đời thực', color: 'sky' }
+            ];
+
+            const wrap = document.getElementById('dashboard-cefr-cards');
+            wrap.innerHTML = levels.map(lv => {
+                const list = allVocab.filter(w => w.level === lv.key);
+                const done = list.filter(w => getWordStatus(w.id) === 'MASTERED').length;
+                const p = list.length ? Math.round((done / list.length) * 100) : 0;
+                return `
+                    <div class="bg-slate-950 border border-slate-800 hover:border-${lv.color}-500/40 rounded-2xl p-4 space-y-3 transition-colors">
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h3 class="text-sm font-bold text-white">${lv.title}</h3>
+                                <p class="text-xs text-slate-400 mt-0.5">${lv.desc}</p>
+                            </div>
+                            <span class="px-2 py-1 rounded-lg bg-${lv.color}-500/15 text-${lv.color}-300 text-[11px] font-bold">${list.length} từ</span>
+                        </div>
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-[11px] text-slate-400">
+                                <span>Đã thuộc: ${done}/${list.length}</span>
+                                <span>${p}%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-${lv.color}-500 h-full transition-all" style="width:${p}%"></div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 pt-1">
+                            <button onclick="openLevelInSRS('${lv.key}')" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white">Học Flashcard</button>
+                            <button onclick="openLevelInCloze('${lv.key}')" class="py-2 rounded-xl bg-${lv.color}-500/15 hover:bg-${lv.color}-500/25 text-xs font-semibold text-${lv.color}-300">Luyện Cloze</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderDashboardGrammarGroups() {
+            const container = document.getElementById('dashboard-grammar-groups');
+            container.innerHTML = Object.entries(GRAMMAR_GROUPS).map(([key, meta]) => {
+                const topics = GRAMMAR_TOPICS.filter(t => t.group === key);
+                const done = topics.filter(t => appState.grammarCompleted.includes(t.id)).length;
+                return `
+                    <button onclick="openGrammarGroup('${key}')" class="text-left bg-slate-950 border border-slate-800 hover:border-indigo-500/40 rounded-2xl p-4 flex items-center justify-between gap-3 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-300 flex items-center justify-center shrink-0">
+                                <i data-lucide="${meta.icon}" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-semibold text-white">${meta.label}</div>
+                                <div class="text-[11px] text-slate-400">${topics.length} chuyên đề • Hoàn thành ${done}</div>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500 shrink-0"></i>
+                    </button>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function openLevelInSRS(level) {
+            document.getElementById('vocab-level-filter').value = level;
+            document.getElementById('vocab-status-filter').value = 'ALL';
+            applyVocabFilters();
+            switchTab('vocab');
+        }
+
+        function openLevelInCloze(level) {
+            document.getElementById('cloze-level-filter').value = level;
+            generateClozeQuestion();
+            switchTab('cloze');
+        }
+
+        function startDueReview() {
+            document.getElementById('vocab-level-filter').value = 'ALL';
+            document.getElementById('vocab-status-filter').value = 'DUE';
+            applyVocabFilters();
+            switchTab('vocab');
+        }
+
+        function openGrammarGroup(groupKey) {
+            document.getElementById('grammar-group-filter').value = groupKey;
+            renderGrammarSidebar();
+            const first = GRAMMAR_TOPICS.find(t => t.group === groupKey);
+            if (first) renderGrammarDetail(first.id);
+            switchTab('grammar');
+        }
+
+        // ============================================================
+        // 6. FLASHCARD SRS & SPEECH
+        // ============================================================
+        function applyVocabFilters() {
+            const level = document.getElementById('vocab-level-filter').value;
+            const status = document.getElementById('vocab-status-filter').value;
+            filteredVocab = allVocab.filter(w => {
+                if (level !== 'ALL' && w.level !== level) return false;
+                if (status === 'DUE') return isWordDue(w.id);
+                if (status !== 'ALL' && getWordStatus(w.id) !== status) return false;
+                return true;
+            });
+            currentCardIndex = 0;
+            isCardFlipped = false;
+            renderFlashcard();
+        }
+
+        function resetVocabFilters() {
+            document.getElementById('vocab-level-filter').value = 'ALL';
+            document.getElementById('vocab-status-filter').value = 'ALL';
+            applyVocabFilters();
+        }
+
+        function shuffleDeck() {
+            for (let i = filteredVocab.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [filteredVocab[i], filteredVocab[j]] = [filteredVocab[j], filteredVocab[i]];
+            }
+            currentCardIndex = 0;
+            isCardFlipped = false;
+            renderFlashcard();
+            showToast('Đã xáo trộn bộ thẻ!', 'info');
+        }
+
+        function renderFlashcard() {
+            const stage = document.getElementById('flashcard-stage');
+            const empty = document.getElementById('flashcard-empty');
+            const counter = document.getElementById('deck-counter');
+
+            if (filteredVocab.length === 0) {
+                stage.classList.add('hidden');
+                empty.classList.remove('hidden');
+                counter.textContent = '0 / 0';
+                return;
+            }
+
+            stage.classList.remove('hidden');
+            empty.classList.add('hidden');
+            if (currentCardIndex >= filteredVocab.length) currentCardIndex = 0;
+            if (currentCardIndex < 0) currentCardIndex = filteredVocab.length - 1;
+
+            const card = filteredVocab[currentCardIndex];
+            counter.textContent = `${currentCardIndex + 1} / ${filteredVocab.length}`;
+
+            document.getElementById('flashcard-wrap').classList.toggle('card-flipped', isCardFlipped);
+            document.getElementById('fc-level').textContent = card.level || 'B1-B2';
+            document.getElementById('fc-pos').textContent = card.pos || 'n/v';
+            document.getElementById('fc-word').textContent = card.word;
+            document.getElementById('fc-ipa').textContent = card.ipa || '';
+            document.getElementById('fc-topic').textContent = `Chủ đề: ${card.topic || 'Tổng hợp'}`;
+
+            document.getElementById('fc-word-back').textContent = card.word;
+            document.getElementById('fc-ipa-back').textContent = card.ipa || '';
+            document.getElementById('fc-meaning').textContent = card.meaning;
+            const defEnEl = document.getElementById('fc-def-en');
+            if (defEnEl) {
+                if (card.defEn && card.defEn !== card.meaning) {
+                    defEnEl.textContent = card.defEn;
+                    defEnEl.classList.remove('hidden');
+                } else {
+                    defEnEl.textContent = '';
+                    defEnEl.classList.add('hidden');
+                }
+            }
+            document.getElementById('fc-example-en').textContent = card.exampleEn || '—';
+            document.getElementById('fc-example-vi').textContent = card.exampleVi || '';
+            document.getElementById('fc-collocation').textContent = card.collocation || '—';
+            document.getElementById('fc-syn').textContent = card.syn || '—';
+            document.getElementById('fc-ant').textContent = card.ant || '—';
+
+            const st = getWordStatus(card.id);
+            const badge = document.getElementById('fc-status-badge');
+            badge.textContent = st === 'MASTERED' ? 'Đã thuộc' : st === 'LEARNING' ? 'Đang học' : 'Mới';
+            badge.className = st === 'MASTERED'
+                ? 'px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold'
+                : st === 'LEARNING'
+                    ? 'px-2 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 text-[11px] font-semibold'
+                    : 'px-2 py-1 rounded-lg bg-slate-800 text-slate-400 text-[11px]';
+
+            const prev = appState.srsData[card.id];
+            document.getElementById('fc-srs-meta').textContent = prev
+                ? `SRS: ${prev.reps} lần • Ease ${prev.ease.toFixed(2)}`
+                : 'SRS: chưa ôn';
+
+            // Update SM-2 interval previews
+            document.getElementById('srs-preview-forget').textContent = computeSM2(prev, 'forget').label;
+            document.getElementById('srs-preview-hard').textContent = computeSM2(prev, 'hard').label;
+            document.getElementById('srs-preview-good').textContent = computeSM2(prev, 'good').label;
+            document.getElementById('srs-preview-mastered').textContent = computeSM2(prev, 'mastered').label;
+        }
+
+        function flipCard() {
+            isCardFlipped = !isCardFlipped;
+            document.getElementById('flashcard-wrap').classList.toggle('card-flipped', isCardFlipped);
+        }
+
+        function nextCard() {
+            if (filteredVocab.length === 0) return;
+            currentCardIndex = (currentCardIndex + 1) % filteredVocab.length;
+            isCardFlipped = false;
+            renderFlashcard();
+        }
+
+        function prevCard() {
+            if (filteredVocab.length === 0) return;
+            currentCardIndex = (currentCardIndex - 1 + filteredVocab.length) % filteredVocab.length;
+            isCardFlipped = false;
+            renderFlashcard();
+        }
+
+        function ensureTodayStats() {
+            const todayIso = new Date().toISOString().slice(0, 10);
+            if (!appState.dailyStats || appState.dailyStats.date !== todayIso) {
+                appState.dailyStats = { date: todayIso, newIds: [], reviewIds: [] };
+            }
+        }
+
+        function openPlanSettings() {
+            const ng = prompt('Mục tiêu số từ MỚI mỗi ngày (vd: 20):', appState.dailyNewGoal || 20);
+            if (ng === null) return;
+            const rc = prompt('Giới hạn số thẻ ÔN TẬP tối đa mỗi ngày (vd: 100):', appState.dailyReviewCap || 100);
+            if (rc === null) return;
+            appState.dailyNewGoal = Math.max(1, Math.min(200, parseInt(ng, 10) || 20));
+            appState.dailyReviewCap = Math.max(10, Math.min(500, parseInt(rc, 10) || 100));
+            saveState();
+            updateDashboardStats();
+            showToast(`Đã lưu mục tiêu: ${appState.dailyNewGoal} từ mới & tối đa ${appState.dailyReviewCap} ôn/ngày.`, 'success');
+        }
+
+        function start15MinSession() {
+            ensureTodayStats();
+            const newGoal = Math.max(1, Number(appState.dailyNewGoal) || 20);
+            const revCap = Math.max(10, Number(appState.dailyReviewCap) || 100);
+            const needNew = Math.max(0, newGoal - appState.dailyStats.newIds.length);
+            const needRev = Math.max(0, revCap - appState.dailyStats.reviewIds.length);
+
+            const dueReviews = allVocab.filter(w => getWordStatus(w.id) !== 'NEW' && isWordDue(w.id)).slice(0, Math.min(needRev, 25));
+            const newCards = allVocab.filter(w => getWordStatus(w.id) === 'NEW').slice(0, Math.min(needNew, 15));
+            const queue = [...dueReviews, ...newCards];
+
+            if (queue.length === 0) {
+                showToast('Bạn đã hoàn thành mục tiêu hôm nay rồi!', 'success');
+                return;
+            }
+            filteredVocab = queue;
+            currentCardIndex = 0;
+            isCardFlipped = false;
+            switchTab('vocab');
+            showToast(`Phiên học 15 phút: ${dueReviews.length} thẻ ôn + ${newCards.length} từ mới!`, 'info');
+        }
+
+        function exportProgressBackup() {
+            const payload = {
+                version: 2,
+                exportedAt: new Date().toISOString(),
+                appState,
+                movies: JSON.parse(localStorage.getItem('lexigram_movies_v1') || '{}')
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `lexigram_progress_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Đã xuất file sao lưu tiến độ học!', 'success');
+        }
+
+        async function importProgressBackup(event) {
+            const file = event.target.files[0];
+            event.target.value = '';
+            if (!file) return;
+            try {
+                const data = JSON.parse(await file.text());
+                if (data.appState && typeof data.appState === 'object') {
+                    appState = { ...appState, ...data.appState };
+                    saveState();
+                }
+                if (data.movies && typeof data.movies === 'object') {
+                    localStorage.setItem('lexigram_movies_v1', JSON.stringify(data.movies));
+                }
+                updateDashboardStats();
+                renderDashboardGrammarGroups();
+                renderGrammarSidebar();
+                renderGrammarDetail(currentGrammarId);
+                renderLibrary();
+                if (window.renderMovies) renderMovies();
+                showToast('Đã khôi phục tiến độ học thành công!', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('File sao lưu tiến độ không hợp lệ!', 'warning');
+            }
+        }
+
+        function rateCard(rating) {
+            const card = filteredVocab[currentCardIndex];
+            if (!card) return;
+            recordStudyActivity();
+            ensureTodayStats();
+            const wasNew = !appState.srsData[card.id];
+            const prev = appState.srsData[card.id];
+            const res = computeSM2(prev, rating);
+            appState.srsData[card.id] = { ease: res.ease, reps: res.reps, interval: res.interval, nextReview: res.nextReview };
+            appState.vocabProgress[card.id] = res.status;
+
+            if (wasNew && !appState.dailyStats.newIds.includes(card.id)) {
+                appState.dailyStats.newIds.push(card.id);
+            } else if (!wasNew && !appState.dailyStats.reviewIds.includes(card.id)) {
+                appState.dailyStats.reviewIds.push(card.id);
+            }
+
+            if (rating === 'mastered') {
+                addXP(10);
+                showToast(`"${card.word}" • Hẹn ôn sau ${res.label} (+10 XP)`, 'success');
+            } else if (rating === 'good') {
+                addXP(5);
+                showToast(`"${card.word}" • Hẹn ôn sau ${res.label} (+5 XP)`, 'info');
+            } else if (rating === 'hard') {
+                addXP(2);
+                showToast(`"${card.word}" • Đánh dấu Khó (${res.label})`, 'warning');
+            } else {
+                saveState();
+                showToast(`Cùng ôn lại "${card.word}" sau ${res.label}!`, 'info');
+            }
+            saveState();
+            nextCard();
+        }
+
+        function speakText(text, rate = 1.0, accentOverride = null) {
+            if (window.lexiAudio && typeof window.lexiAudio.speakEn === 'function') {
+                window.lexiAudio.speakEn(text, rate, accentOverride);
+                return;
+            }
+            if (!('speechSynthesis' in window) || !text) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = accentOverride || 'en-US';
+            utter.rate = rate;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function speakCurrentWord(rate = 1, accentOverride = null) {
+            const card = filteredVocab[currentCardIndex];
+            if (card) speakText(card.word, rate, accentOverride);
+        }
+
+        function speakCurrentExample() {
+            const card = filteredVocab[currentCardIndex];
+            if (card && card.exampleEn) speakText(card.exampleEn, 0.95);
+        }
+
+        // Keyboard shortcuts in Flashcard tab
+        document.addEventListener('keydown', (e) => {
+            const vocabPanel = document.getElementById('tab-vocab');
+            if (!vocabPanel || vocabPanel.classList.contains('hidden')) return;
+            if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+            if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+            else if (e.code === 'ArrowRight') nextCard();
+            else if (e.code === 'ArrowLeft') prevCard();
+            else if (e.key === '1') rateCard('forget');
+            else if (e.key === '2') rateCard('hard');
+            else if (e.key === '3') rateCard('good');
+            else if (e.key === '4') rateCard('mastered');
+        });
+
+        // ============================================================
+        // 7. AUTO CLOZE TEST GENERATOR
+        // ============================================================
+        function escapeRegex(str) {
+            return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function maskWordInSentence(sentence, targetWord) {
+            const clean = String(targetWord || '').trim();
+            if (!sentence || !clean) return null;
+            const stem = clean.length > 4 ? clean.slice(0, clean.length - 1) : clean;
+            const exactRegex = new RegExp(`\\b${escapeRegex(clean)}\\w*\\b`, 'i');
+            if (exactRegex.test(sentence)) {
+                return sentence.replace(exactRegex, '_______');
+            }
+            const stemRegex = new RegExp(`\\b${escapeRegex(stem)}\\w*\\b`, 'i');
+            if (stemRegex.test(sentence)) {
+                return sentence.replace(stemRegex, '_______');
+            }
+            return `${sentence} (Từ cần điền: _______)`;
+        }
+
+        function generateClozeQuestion() {
+            const level = document.getElementById('cloze-level-filter').value;
+            const mode = document.getElementById('cloze-mode').value;
+            const pool = allVocab.filter(w => (level === 'ALL' || w.level === level) && w.exampleEn && w.exampleEn.trim().length >= 25);
+            const fallbackPool = pool.length ? pool : allVocab.filter(w => (level === 'ALL' || w.level === level) && w.exampleEn && w.exampleEn.trim().length > 8);
+            const finalPool = fallbackPool.length ? fallbackPool : allVocab;
+            if (finalPool.length === 0) return;
+
+            const word = finalPool[Math.floor(Math.random() * finalPool.length)];
+            const sentence = word.exampleEn || `Try to use "${word.word}" in a sentence.`;
+            const masked = maskWordInSentence(sentence, word.word) || sentence;
+
+            clozeState = {
+                ...clozeState,
+                word,
+                sentence,
+                masked,
+                answered: false,
+                hintShown: false
+            };
+
+            document.getElementById('cloze-level-badge').textContent = word.level || 'B1-B2';
+            document.getElementById('cloze-pos-badge').textContent = word.pos || 'n/v';
+            document.getElementById('cloze-sentence').textContent = masked;
+            document.getElementById('cloze-hint').textContent = `Gợi ý nghĩa: ${word.meaning}`;
+            const fb = document.getElementById('cloze-feedback');
+            fb.classList.add('hidden');
+            fb.innerHTML = '';
+
+            const mcqWrap = document.getElementById('cloze-mcq-options');
+            const typingForm = document.getElementById('cloze-typing-form');
+
+            if (mode === 'mcq') {
+                mcqWrap.classList.remove('hidden');
+                typingForm.classList.add('hidden');
+
+                const distractors = [];
+                const sameLevel = allVocab.filter(w => w.id !== word.id && w.word.toLowerCase() !== word.word.toLowerCase());
+                while (distractors.length < 3 && sameLevel.length > distractors.length) {
+                    const pick = sameLevel[Math.floor(Math.random() * sameLevel.length)];
+                    if (!distractors.some(d => d.id === pick.id)) distractors.push(pick);
+                }
+                const options = [word, ...distractors].sort(() => Math.random() - 0.5);
+                mcqWrap.innerHTML = options.map(opt => `
+                    <button data-opt-id="${escHtml(opt.id)}" onclick="checkClozeMCQ('${escJsAttr(opt.id)}', this)" class="cloze-opt-btn text-left px-4 py-3 rounded-2xl bg-slate-950 hover:bg-slate-800 border border-slate-700 text-sm font-semibold text-slate-100 transition-colors">
+                        ${escHtml(opt.word)}
+                    </button>
+                `).join('');
+            } else {
+                mcqWrap.classList.add('hidden');
+                typingForm.classList.remove('hidden');
+                const input = document.getElementById('cloze-typing-input');
+                input.value = '';
+                input.focus();
+            }
+        }
+
+        function finishClozeAnswer(isCorrect) {
+            if (clozeState.answered) return;
+            clozeState.answered = true;
+            clozeState.total += 1;
+            const w = clozeState.word;
+
+            if (isCorrect) {
+                clozeState.score += 10;
+                clozeState.streak += 1;
+                addXP(8);
+            } else {
+                clozeState.streak = 0;
+            }
+
+            document.getElementById('cloze-score').textContent = clozeState.score;
+            document.getElementById('cloze-streak').textContent = clozeState.streak;
+            document.getElementById('cloze-total').textContent = clozeState.total;
+            document.getElementById('cloze-sentence').textContent = clozeState.sentence;
+
+            const fb = document.getElementById('cloze-feedback');
+            fb.classList.remove('hidden');
+            fb.className = isCorrect
+                ? 'rounded-2xl p-4 text-sm space-y-1.5 border bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
+                : 'rounded-2xl p-4 text-sm space-y-1.5 border bg-rose-500/10 border-rose-500/30 text-rose-200';
+            fb.innerHTML = `
+                <div class="font-bold">${isCorrect ? 'Chính xác! +8 XP' : `Chưa đúng! Đáp án: ${escHtml(w.word)}`}</div>
+                <div class="text-xs opacity-90">${escHtml(w.word)} ${escHtml(w.ipa || '')} (${escHtml(w.pos || '')}): ${escHtml(w.meaning)}</div>
+                ${w.defEn && w.defEn !== w.meaning ? `<div class="text-xs italic opacity-75">EN: ${escHtml(w.defEn)}</div>` : ''}
+                ${w.exampleVi ? `<div class="text-xs italic opacity-80">Dịch: ${escHtml(w.exampleVi)}</div>` : ''}
+            `;
+        }
+
+        function checkClozeMCQ(selectedId, btnEl) {
+            if (clozeState.answered) return;
+            const isCorrect = selectedId === clozeState.word.id;
+            document.querySelectorAll('.cloze-opt-btn').forEach(b => {
+                b.disabled = true;
+                if (b.dataset.optId === clozeState.word.id) {
+                    b.className = 'cloze-opt-btn text-left px-4 py-3 rounded-2xl bg-emerald-500/20 border border-emerald-500 text-sm font-bold text-emerald-300';
+                } else if (b === btnEl && !isCorrect) {
+                    b.className = 'cloze-opt-btn text-left px-4 py-3 rounded-2xl bg-rose-500/20 border border-rose-500 text-sm font-bold text-rose-300';
+                }
+            });
+            finishClozeAnswer(isCorrect);
+        }
+
+        function checkClozeTyping(e) {
+            e.preventDefault();
+            if (clozeState.answered) return;
+            const val = document.getElementById('cloze-typing-input').value.trim().toLowerCase();
+            if (!val) return;
+            const target = clozeState.word.word.trim().toLowerCase();
+            finishClozeAnswer(val === target);
+        }
+
+        function revealClozeHint() {
+            if (!clozeState.word || clozeState.hintShown) return;
+            clozeState.hintShown = true;
+            const w = clozeState.word.word;
+            document.getElementById('cloze-hint').textContent = `Gợi ý nghĩa: ${clozeState.word.meaning} • Chữ đầu: "${w.slice(0, 2)}..." (${w.length} ký tự)`;
+        }
+
+        function speakClozeSentence() {
+            if (clozeState.sentence) speakText(clozeState.sentence, 0.92);
+        }
+
+        // ============================================================
+        // 8. FULL GRAMMAR VIEW
+        // ============================================================
+        function renderGrammarSidebar() {
+            const group = document.getElementById('grammar-group-filter').value;
+            const list = GRAMMAR_TOPICS.filter(t => group === 'all' || t.group === group);
+            document.getElementById('grammar-count').textContent = list.length;
+            document.getElementById('grammar-done-badge').textContent = `${appState.grammarCompleted.length}/${GRAMMAR_TOPICS.length} xong`;
+
+            const container = document.getElementById('grammar-topic-list');
+            container.innerHTML = list.map(t => {
+                const active = t.id === currentGrammarId;
+                const done = appState.grammarCompleted.includes(t.id);
+                return `
+                    <button onclick="renderGrammarDetail('${t.id}')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs font-medium flex items-center justify-between gap-2 transition-colors ${active ? 'bg-indigo-500/20 border border-indigo-500/40 text-indigo-200' : 'bg-slate-950/60 hover:bg-slate-800 border border-transparent text-slate-300'}">
+                        <span class="truncate">${t.title}</span>
+                        ${done ? '<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>' : ''}
+                    </button>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function renderGrammarDetail(topicId) {
+            const topic = GRAMMAR_TOPICS.find(t => t.id === topicId);
+            if (!topic) return;
+            currentGrammarId = topic.id;
+            renderGrammarSidebar();
+
+            const done = appState.grammarCompleted.includes(topic.id);
+            const groupMeta = GRAMMAR_GROUPS[topic.group] || { label: 'Ngữ pháp' };
+
+            const container = document.getElementById('grammar-detail-card');
+            container.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">${groupMeta.label}</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">${topic.title}</h2>
+                    </div>
+                    <button onclick="toggleGrammarComplete('${topic.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-colors ${done ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-slate-200'}">
+                        <i data-lucide="${done ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
+                        ${done ? 'Đã nắm vững' : 'Đánh dấu đã học'}
+                    </button>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+                    <div class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold mb-1.5">Công thức</div>
+                    <pre class="text-xs sm:text-sm text-emerald-200 font-mono whitespace-pre-wrap leading-relaxed">${topic.formula}</pre>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4">
+                        <div class="text-[11px] uppercase tracking-wider text-indigo-400 font-bold mb-2">Cách dùng chính</div>
+                        <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300 list-disc pl-4">
+                            ${topic.usage.map(u => `<li>${u}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 space-y-3">
+                        <div>
+                            <div class="text-[11px] uppercase tracking-wider text-amber-400 font-bold mb-2">Dấu hiệu nhận biết</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${topic.signals.map(s => `<span class="px-2 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[11px] font-medium">${s}</span>`).join('')}
+                            </div>
+                        </div>
+                        <div class="border-t border-slate-800 pt-2.5">
+                            <div class="text-[11px] uppercase tracking-wider text-rose-400 font-bold mb-1">Lỗi thường gặp</div>
+                            <p class="text-xs text-rose-200/90">${topic.mistake}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3 pt-2">
+                    <div class="text-sm font-bold text-white flex items-center gap-2">
+                        <i data-lucide="help-circle" class="w-4 h-4 text-emerald-400"></i>
+                        Bài tập ngữ cảnh áp dụng
+                    </div>
+                    ${topic.quizzes.map((qz, qi) => `
+                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
+                            <p class="text-sm font-semibold text-white">${qi + 1}. ${qz.q}</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                ${qz.opts.map((opt, oi) => `
+                                    <button onclick="checkGrammarQuiz('${topic.id}', ${qi}, ${oi}, this)" class="gq-btn-${topic.id}-${qi} text-left px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-slate-200 transition-colors">
+                                        ${String.fromCharCode(65 + oi)}. ${opt}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <div id="gq-exp-${topic.id}-${qi}" class="hidden text-xs rounded-xl p-3 border"></div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function checkGrammarQuiz(topicId, quizIdx, selectedIdx, btnEl) {
+            const topic = GRAMMAR_TOPICS.find(t => t.id === topicId);
+            if (!topic) return;
+            const qz = topic.quizzes[quizIdx];
+            const isCorrect = selectedIdx === qz.ans;
+
+            document.querySelectorAll(`.gq-btn-${topicId}-${quizIdx}`).forEach((b, idx) => {
+                b.disabled = true;
+                if (idx === qz.ans) b.className = `gq-btn-${topicId}-${quizIdx} text-left px-3.5 py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500 text-xs font-bold text-emerald-300`;
+                else if (b === btnEl && !isCorrect) b.className = `gq-btn-${topicId}-${quizIdx} text-left px-3.5 py-2.5 rounded-xl bg-rose-500/20 border border-rose-500 text-xs font-bold text-rose-300`;
+            });
+
+            const exp = document.getElementById(`gq-exp-${topicId}-${quizIdx}`);
+            exp.classList.remove('hidden');
+            exp.className = isCorrect
+                ? 'text-xs rounded-xl p-3 border bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
+                : 'text-xs rounded-xl p-3 border bg-rose-500/10 border-rose-500/30 text-rose-200';
+            exp.innerHTML = `<strong>${isCorrect ? 'Chính xác! +5 XP' : 'Chưa đúng!'}</strong> ${qz.exp}`;
+            if (isCorrect) addXP(5);
+        }
+
+        function toggleGrammarComplete(topicId) {
+            const idx = appState.grammarCompleted.indexOf(topicId);
+            if (idx >= 0) appState.grammarCompleted.splice(idx, 1);
+            else {
+                appState.grammarCompleted.push(topicId);
+                addXP(15);
+                showToast('Hoàn thành chuyên đề ngữ pháp! +15 XP', 'success');
+            }
+            saveState();
+            renderGrammarDetail(topicId);
+            renderDashboardGrammarGroups();
+        }
+
+        // ============================================================
+        // 9. VOCABULARY LIBRARY (SEARCHABLE & PAGINATED FOR 6,000+ WORDS)
+        // ============================================================
+        function getLibraryFiltered() {
+            const q = (document.getElementById('lib-search').value || '').trim().toLowerCase();
+            const level = document.getElementById('lib-level-filter').value;
+            const status = document.getElementById('lib-status-filter').value;
+            return allVocab.filter(w => {
+                if (level !== 'ALL' && w.level !== level) return false;
+                if (status !== 'ALL' && getWordStatus(w.id) !== status) return false;
+                if (q) {
+                    const hay = `${w.word} ${w.meaning} ${w.topic || ''} ${w.exampleEn || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+        }
+
+        function renderLibrary() {
+            const list = getLibraryFiltered();
+            const totalPages = Math.max(1, Math.ceil(list.length / LIB_PAGE_SIZE));
+            if (libPage > totalPages) libPage = totalPages;
+            if (libPage < 1) libPage = 1;
+
+            const start = (libPage - 1) * LIB_PAGE_SIZE;
+            const slice = list.slice(start, start + LIB_PAGE_SIZE);
+
+            document.getElementById('lib-total-badge').textContent = `${list.length.toLocaleString('vi-VN')} từ`;
+            document.getElementById('lib-page-info').textContent = `Trang ${libPage} / ${totalPages}`;
+
+            const tbody = document.getElementById('lib-table-body');
+            if (slice.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center py-8 text-slate-500 text-xs">Không tìm thấy từ vựng phù hợp.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = slice.map(w => {
+                const st = getWordStatus(w.id);
+                const stLabel = st === 'MASTERED' ? 'Đã thuộc' : st === 'LEARNING' ? 'Đang học' : 'Mới';
+                const stClass = st === 'MASTERED' ? 'text-emerald-300 bg-emerald-500/15' : st === 'LEARNING' ? 'text-indigo-300 bg-indigo-500/15' : 'text-slate-400 bg-slate-800';
+                return `
+                    <tr class="hover:bg-slate-800/40 transition-colors">
+                        <td class="px-4 py-3">
+                            <div class="font-bold text-white">${escHtml(w.word)}</div>
+                            <div class="text-[11px] text-emerald-400">${escHtml(w.ipa || '')} <span class="text-slate-500">(${escHtml(w.pos || 'n/v')})</span></div>
+                        </td>
+                        <td class="px-4 py-3">
+                            <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 text-[11px] font-semibold">${escHtml(w.level || 'B1-B2')}</span>
+                        </td>
+                        <td class="px-4 py-3 text-slate-200">
+                            <div>${escHtml(w.meaning)}</div>
+                            ${w.defEn && w.defEn !== w.meaning ? `<div class="text-[11px] text-slate-400 italic mt-0.5">${escHtml(w.defEn)}</div>` : ''}
+                        </td>
+                        <td class="px-4 py-3 hidden md:table-cell text-xs text-slate-400 max-w-xs truncate" title="${escHtml(w.exampleEn || '')}">${escHtml(w.exampleEn || '—')}</td>
+                        <td class="px-4 py-3">
+                            <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold ${stClass}">${stLabel}</span>
+                        </td>
+                        <td class="px-4 py-3 text-right whitespace-nowrap">
+                            <button onclick="speakText('${escJsAttr(w.word)}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-300 mr-1" title="Phát âm">
+                                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="deleteWordById('${escJsAttr(w.id)}')" class="p-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400" title="Xóa từ">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function changeLibPage(delta) {
+            libPage += delta;
+            renderLibrary();
+        }
+
+        async function deleteWordById(id) {
+            allVocab = allVocab.filter(w => w.id !== id);
+            filteredVocab = filteredVocab.filter(w => w.id !== id);
+            delete appState.vocabProgress[id];
+            delete appState.srsData[id];
+            try { await dbDeleteVocab(id); } catch (e) { console.warn(e); }
+            saveState();
+            renderLibrary();
+            updateDashboardStats();
+            showToast('Đã xóa từ vựng khỏi IndexedDB.', 'info');
+        }
+
+        // ============================================================
+        // 10. DATA MANAGER (BULK IMPORT / EXPORT JSON & CSV)
+        // ============================================================
+        function openDataManagerModal() {
+            document.getElementById('dm-total-words').textContent = allVocab.length.toLocaleString('vi-VN');
+            document.getElementById('dm-mastered-words').textContent = allVocab.filter(w => getWordStatus(w.id) === 'MASTERED').length.toLocaleString('vi-VN');
+            document.getElementById('dm-progress-wrap').classList.add('hidden');
+            document.getElementById('data-manager-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeDataManagerModal() {
+            document.getElementById('data-manager-modal').classList.add('hidden');
+        }
+
+        function openAddWordModal() {
+            document.getElementById('add-word-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeAddWordModal() {
+            document.getElementById('add-word-modal').classList.add('hidden');
+        }
+
+        async function handleAddWord(e) {
+            e.preventDefault();
+            const newWord = {
+                id: 'custom_' + Date.now(),
+                word: document.getElementById('nw-word').value.trim(),
+                ipa: document.getElementById('nw-ipa').value.trim(),
+                level: document.getElementById('nw-level').value,
+                pos: document.getElementById('nw-pos').value.trim() || 'n/v',
+                topic: document.getElementById('nw-topic').value.trim() || 'Cá nhân',
+                meaning: document.getElementById('nw-meaning').value.trim(),
+                collocation: document.getElementById('nw-collocation').value.trim() || '—',
+                exampleEn: document.getElementById('nw-example-en').value.trim(),
+                exampleVi: document.getElementById('nw-example-vi').value.trim(),
+                syn: '—',
+                ant: '—'
+            };
+            allVocab.unshift(newWord);
+            try { await dbPutVocab(newWord); } catch (err) { console.warn(err); }
+            applyVocabFilters();
+            updateDashboardStats();
+            document.getElementById('add-word-form').reset();
+            closeAddWordModal();
+            showToast(`Đã thêm "${newWord.word}" vào IndexedDB!`, 'success');
+        }
+
+        function parseCSVLine(line) {
+            const result = [];
+            let cur = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+                    else inQuotes = !inQuotes;
+                } else if (ch === ',' && !inQuotes) {
+                    result.push(cur.trim());
+                    cur = '';
+                } else {
+                    cur += ch;
+                }
+            }
+            result.push(cur.trim());
+            return result;
+        }
+
+        function setupDragAndDrop() {
+            const dz = document.getElementById('dm-dropzone');
+            if (!dz) return;
+            dz.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dz.classList.add('border-emerald-500');
+            });
+            dz.addEventListener('dragleave', () => dz.classList.remove('border-emerald-500'));
+            dz.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dz.classList.remove('border-emerald-500');
+                if (e.dataTransfer.files && e.dataTransfer.files.length) {
+                    importFiles(Array.from(e.dataTransfer.files));
+                }
+            });
+        }
+
+        function handleBulkImport(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length) importFiles(files);
+            event.target.value = '';
+        }
+
+        async function importFiles(files) {
+            const wrap = document.getElementById('dm-progress-wrap');
+            const bar = document.getElementById('dm-progress-bar');
+            const txt = document.getElementById('dm-progress-text');
+            const pct = document.getElementById('dm-progress-pct');
+            wrap.classList.remove('hidden');
+
+            try {
+                let normalized = [];
+                for (const file of files) {
+                    const content = await file.text();
+                    let parsed = [];
+                    if (file.name.toLowerCase().endsWith('.json')) {
+                        const raw = JSON.parse(content);
+                        parsed = Array.isArray(raw) ? raw : [];
+                    } else {
+                        const lines = content.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim());
+                        if (lines.length < 2) continue;
+                        const headers = parseCSVLine(lines[0]).map(h => h.toLowerCase().replace(/\s+/g, ''));
+                        for (let i = 1; i < lines.length; i++) {
+                            const cols = parseCSVLine(lines[i]);
+                            const obj = {};
+                            headers.forEach((h, idx) => obj[h] = cols[idx] || '');
+                            const word = obj.word || obj.tu || '';
+                            const meaning = obj.meaning || obj.nghia || obj.vietnamese || '';
+                            if (word && meaning) {
+                                parsed.push({
+                                    id: obj.id || ('imp_' + word.toLowerCase().replace(/[^a-z0-9]+/g, '_')),
+                                    word,
+                                    ipa: obj.ipa || '',
+                                    pos: obj.pos || obj.type || 'n/v',
+                                    level: normalizeCEFR(obj.level),
+                                    topic: obj.topic || '6000 Từ',
+                                    meaning,
+                                    collocation: obj.collocation || '—',
+                                    exampleEn: obj.exampleen || obj.example || `Try to use "${word}" in a real sentence.`,
+                                    exampleVi: obj.examplevi || '',
+                                    syn: obj.syn || '—',
+                                    ant: obj.ant || '—'
+                                });
+                            }
+                        }
+                    }
+
+                    parsed.forEach(w => {
+                        if (!w || !w.word || !w.meaning) return;
+                        const word = String(w.word).trim();
+                        normalized.push({
+                            id: w.id || ('imp_' + word.toLowerCase().replace(/[^a-z0-9]+/g, '_')),
+                            word,
+                            ipa: w.ipa || '',
+                            pos: w.pos || 'n/v',
+                            level: normalizeCEFR(w.level),
+                            topic: w.topic || '6000 Từ',
+                            meaning: String(w.meaning).trim(),
+                            collocation: w.collocation || '—',
+                            exampleEn: w.exampleEn || `This example helps remember the word "${word}".`,
+                            exampleVi: w.exampleVi || '',
+                            syn: w.syn || '—',
+                            ant: w.ant || '—'
+                        });
+                    });
+                }
+
+                if (normalized.length === 0) {
+                    showToast('Không tìm thấy từ hợp lệ trong file!', 'warning');
+                    wrap.classList.add('hidden');
+                    return;
+                }
+
+                await dbBulkPutVocab(normalized, (done, total) => {
+                    const p = Math.round((done / total) * 100);
+                    bar.style.width = `${p}%`;
+                    pct.textContent = `${p}%`;
+                    txt.textContent = `Đang nạp ${done.toLocaleString('vi-VN')} / ${total.toLocaleString('vi-VN')} từ...`;
+                });
+
+                allVocab = await dbGetAllVocab();
+                applyVocabFilters();
+                updateDashboardStats();
+                renderLibrary();
+                document.getElementById('dm-total-words').textContent = allVocab.length.toLocaleString('vi-VN');
+                showToast(`Nạp thành công ${normalized.length.toLocaleString('vi-VN')} từ vào IndexedDB!`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Lỗi đọc file: hãy kiểm tra đúng định dạng JSON/CSV.', 'warning');
+            }
+        }
+
+        function downloadTemplate(type) {
+            let content = '';
+            let mime = 'text/plain';
+            const filename = `lexigram_template.${type}`;
+            if (type === 'json') {
+                content = JSON.stringify([
+                    {
+                        word: 'Persevere',
+                        ipa: '/ˌpɜː.sɪˈvɪər/',
+                        pos: 'v',
+                        level: 'C1-C2',
+                        topic: 'Động lực',
+                        meaning: 'Kiên trì, bền bỉ',
+                        collocation: 'persevere despite obstacles',
+                        exampleEn: 'She continued to persevere despite the difficult exams.',
+                        exampleVi: 'Cô ấy vẫn tiếp tục kiên trì bất chấp các kỳ thi khó khăn.',
+                        syn: 'persist',
+                        ant: 'give up'
+                    }
+                ], null, 2);
+                mime = 'application/json';
+            } else {
+                content = 'word,ipa,pos,level,topic,meaning,collocation,exampleEn,exampleVi,syn,ant\nPersevere,/ˌpɜː.sɪˈvɪər/,v,C1-C2,Động lực,"Kiên trì, bền bỉ",persevere despite obstacles,"She continued to persevere despite the difficult exams.","Cô ấy vẫn tiếp tục kiên trì bất chấp các kỳ thi khó khăn.",persist,give up';
+                mime = 'text/csv;charset=utf-8';
+            }
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportDatabaseBackup() {
+            const payload = JSON.stringify(allVocab, null, 2);
+            const blob = new Blob([payload], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `lexigram_backup_${allVocab.length}_words.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Đã xuất bản sao lưu JSON!', 'success');
+        }
+
+        async function loadBundledOxford() {
+            if (!Array.isArray(window.OXFORD_6000_DATA) || window.OXFORD_6000_DATA.length === 0) {
+                showToast('Không tìm thấy file oxford_6000_data.js đi kèm.', 'warning');
+                return;
+            }
+            const wrap = document.getElementById('dm-progress-wrap');
+            const bar = document.getElementById('dm-progress-bar');
+            const txt = document.getElementById('dm-progress-text');
+            const pct = document.getElementById('dm-progress-pct');
+            wrap.classList.remove('hidden');
+
+            await dbBulkPutVocab(window.OXFORD_6000_DATA, (done, total) => {
+                const p = Math.round((done / total) * 100);
+                bar.style.width = `${p}%`;
+                pct.textContent = `${p}%`;
+                txt.textContent = `Đang nạp Oxford ${done.toLocaleString('vi-VN')} / ${total.toLocaleString('vi-VN')} từ...`;
+            });
+            allVocab = await dbGetAllVocab();
+            applyVocabFilters();
+            updateDashboardStats();
+            renderLibrary();
+            document.getElementById('dm-total-words').textContent = allVocab.length.toLocaleString('vi-VN');
+            showToast(`Đã nạp ${window.OXFORD_6000_DATA.length.toLocaleString('vi-VN')} từ Oxford vào IndexedDB!`, 'success');
+        }
+
+        async function resetDatabase() {
+            await dbClearVocab();
+            await dbBulkPutVocab(DEFAULT_VOCAB);
+            allVocab = [...DEFAULT_VOCAB];
+            appState.vocabProgress = {};
+            appState.srsData = {};
+            saveState();
+            applyVocabFilters();
+            updateDashboardStats();
+            renderLibrary();
+            document.getElementById('dm-total-words').textContent = allVocab.length;
+            document.getElementById('dm-mastered-words').textContent = '0';
+            showToast('Đã khôi phục kho 60 từ vựng gốc!', 'info');
+        }
+
+        // ============================================================
+        // 11. TOAST NOTIFICATIONS
+        // ============================================================
+        function showToast(msg, type = 'info') {
+            const wrap = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-950/95 border-emerald-500/40 text-emerald-200',
+                warning: 'bg-amber-950/95 border-amber-500/40 text-amber-200',
+                info: 'bg-slate-900/95 border-slate-700 text-slate-200'
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto border rounded-xl px-4 py-3 text-xs font-medium shadow-xl animate-fade-in ${colors[type] || colors.info}`;
+            el.textContent = msg;
+            wrap.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.25s';
+                setTimeout(() => el.remove(), 250);
+            }, 2600);
+        }
+
+        window.addEventListener('DOMContentLoaded', initAppData);
+    </script>
+    <script src="audio.js?v=20261220v14"></script>
+    <script src="movies.js?v=20261220v33"></script>
+    <script src="ipa.js?v=20261220v12"></script>
+    <script src="speaking.js?v=20261220v5"></script>
+    <script src="zh_data.js"></script>
+    <script src="zh_vi.js"></script>
+    <script src="zh_trad.js"></script>
+    <script src="zh.js?v=20261220v5"></script>
+    <script src="yue_data.js"></script>
+    <script src="yue.js?v=20261220v5"></script>
+    <script src="vi_dict.js"></script>
+    <script src="vi_cadao.js"></script>
+    <script src="vi.js?v=20261220v22"></script>
+</body>
+</html>
